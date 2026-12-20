@@ -1,340 +1,267 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Pracheth Singh — AI/ML student and software engineer in Bengaluru. Explore applied AI, accessible technology, and full-stack engineering projects.">
-<meta name="theme-color" content="#111413">
-<meta property="og:title" content="Pracheth Singh — Intelligence, engineered.">
-<meta property="og:description" content="Selected projects in applied AI, software engineering, and accessible technology.">
-<title>Pracheth Singh — Applied AI & Engineering</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pracheth Singh — Applied AI &amp; Engineering</title>
+<meta name="description" content="Pracheth Singh — final-year AI/ML engineer in Bengaluru. Agents, accessible technology and reliable backends, shipped live. Available Jan–Jun 2027.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="era.css">
-<link rel="stylesheet" href="proportions.css">
-<script defer src="vendor/gsap.min.js"></script>
-<script defer src="vendor/ScrollTrigger.min.js"></script>
-<script type="module" src="js/app.js">
-</script>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:#0e0c09;color:#f5eedd;font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+  img{max-width:100%}
+  a{color:inherit}
+  #progress{position:fixed;top:0;left:0;height:3px;background:#c06b4a;width:0;z-index:60}
+  #counter{position:fixed;bottom:22px;right:26px;z-index:60;font-family:system-ui,sans-serif;font-size:12px;letter-spacing:.25em;color:#f5eedd;mix-blend-mode:difference;transition:opacity .4s}
+  #brand{position:fixed;top:20px;left:26px;z-index:60;font-size:20px;font-style:italic;color:#f5eedd;mix-blend-mode:difference;text-decoration:none}
+  #hire{position:fixed;top:16px;right:20px;z-index:60;font-family:system-ui,sans-serif;font-size:12px;font-weight:700;letter-spacing:.08em;color:#0e0c09;background:#f5eedd;border:1.5px solid #0e0c09;border-radius:999px;padding:9px 18px;text-decoration:none;white-space:nowrap}
+  @media(max-width:480px){#hire{font-size:10px;padding:8px 12px;right:12px}#brand{left:16px;font-size:17px}}
+  .scene{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;display:flex;align-items:flex-end}
+  .scene .bg{position:absolute;inset:-12% 0;background-size:cover;background-position:center 30%;will-change:transform;filter:brightness(.74) saturate(1.05)}
+  .scene .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,8,5,.9) 0%,rgba(10,8,5,.28) 48%,rgba(10,8,5,.38) 100%)}
+  .scene .content{position:relative;z-index:2;padding:0 7vw 10vh;max-width:920px;width:100%}
+  .kicker{font-family:system-ui,sans-serif;font-size:12px;font-weight:800;letter-spacing:.32em;color:#e8a583;margin-bottom:18px;line-height:1.7}
+  .scene h1{font-size:clamp(54px,11vw,128px);line-height:.98;font-weight:500}
+  .scene h2{font-size:clamp(38px,7.5vw,84px);line-height:1.02;font-weight:500}
+  .scene h1 em,.scene h2 em{color:#e8a583}
+  .sub{font-family:system-ui,sans-serif;font-size:clamp(15px,2vw,19px);line-height:1.6;color:#e9dfc9;margin-top:20px;max-width:580px}
+  .sub a{color:#e8a583;font-weight:700}
+  .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;font-family:system-ui,sans-serif}
+  .meta span{border:1px solid rgba(245,238,221,.55);border-radius:999px;padding:7px 16px;font-size:12px;letter-spacing:.06em}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+  .cta{display:inline-block;font-family:system-ui,sans-serif;font-weight:700;font-size:14px;color:#0e0c09;background:#f5eedd;border:1.5px solid #f5eedd;border-radius:999px;padding:13px 28px;text-decoration:none}
+  .cta.ghost{background:rgba(10,8,5,.35);color:#f5eedd}
+  .scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:3;font-family:system-ui,sans-serif;font-size:11px;letter-spacing:.35em;color:#f5eedd;animation:bob 2s ease-in-out infinite;white-space:nowrap}
+  @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+  .stat-row{display:flex;gap:44px;margin-top:30px;flex-wrap:wrap}
+  .stat b{font-size:44px;font-weight:500;display:block;line-height:1.05}
+  .stat span{font-family:system-ui,sans-serif;font-size:11px;letter-spacing:.2em;color:#cfc3a8}
+  @media(max-width:640px){.scene .bg{background-position:36% 30%}.scene .content{padding:0 6vw 12vh}.stat b{font-size:30px}.stat-row{gap:26px}.kicker{letter-spacing:.22em;font-size:11px}.cta{padding:12px 22px;font-size:13px}}
+  .proof{background:#faf3e7;color:#23201a;font-family:system-ui,-apple-system,sans-serif}
+  .wrap{max-width:1120px;margin:0 auto;padding:72px 24px 8px}
+  .eyebrow{font-size:11px;font-weight:800;letter-spacing:.3em;color:#c06b4a;margin-bottom:12px}
+  .proof h2{font-family:Georgia,serif;font-size:clamp(30px,4.5vw,44px);font-weight:600;line-height:1.1;margin-bottom:10px}
+  .proof h2 em{color:#c06b4a}
+  .lede{color:#6f6a5e;font-size:16px;line-height:1.6;max-width:640px;margin-bottom:34px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:900px){.cards{grid-template-columns:1fr 1fr}}
+  @media(max-width:580px){.cards{grid-template-columns:1fr}}
+  .card{background:#fffaf0;border:1.5px solid #23201a;border-radius:14px;padding:22px;box-shadow:4px 4px 0 #e7eddc;display:flex;flex-direction:column}
+  .card .k{font-size:10px;letter-spacing:.14em;color:#c06b4a;font-weight:800;margin-bottom:8px}
+  .card h3{font-family:Georgia,serif;font-size:21px;margin-bottom:8px;line-height:1.25}
+  .card p{color:#6f6a5e;font-size:14px;line-height:1.6;flex:1}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+  .tags i{font-style:normal;font-size:11px;background:#e7eddc;border-radius:999px;padding:3px 10px}
+  .card .links{font-size:13px;font-weight:700}
+  .card .links a{color:#c06b4a;text-decoration:none;margin-right:16px}
+  .card .links a:hover{text-decoration:underline}
+  .card.wide{grid-column:span 3}
+  @media(max-width:900px){.card.wide{grid-column:span 2}}
+  @media(max-width:580px){.card.wide{grid-column:span 1}}
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media(max-width:900px){.gallery{grid-template-columns:1fr 1fr}}
+  @media(max-width:480px){.gallery{grid-template-columns:1fr}}
+  .gallery figure{background:#fffaf0;border:1.5px solid #23201a;border-radius:12px;overflow:hidden;box-shadow:4px 4px 0 #f6e3d8}
+  .gallery img{width:100%;height:190px;object-fit:cover;object-position:center 25%;display:block}
+  @media(max-width:480px){.gallery img{height:auto}}
+  .gallery figcaption{font-size:10px;letter-spacing:.1em;font-weight:700;color:#6f6a5e;padding:10px 12px;line-height:1.6}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+  @media(max-width:760px){.cols{grid-template-columns:1fr;gap:8px}}
+  .entry{border-top:1.5px solid #23201a;padding:18px 0}
+  .entry .when{font-size:11px;font-weight:800;letter-spacing:.16em;color:#7d9367;margin-bottom:6px}
+  .entry h3{font-family:Georgia,serif;font-size:20px;margin-bottom:5px}
+  .entry p{color:#6f6a5e;font-size:14px;line-height:1.65}
+  .skill-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:760px){.skill-groups{grid-template-columns:1fr}}
+  .skill{background:#fffaf0;border:1.5px solid #23201a;border-radius:14px;padding:20px;box-shadow:4px 4px 0 #e7eddc}
+  .skill h3{font-size:12px;letter-spacing:.16em;color:#c06b4a;margin-bottom:12px}
+  .skill .tags{margin:0}
+  footer{background:#23201a;color:#f5eedd;margin-top:72px}
+  .foot{max-width:1120px;margin:0 auto;padding:64px 24px 44px}
+  .foot h2{font-family:Georgia,serif;font-size:clamp(32px,5vw,52px);font-weight:500;line-height:1.1;margin-bottom:16px}
+  .foot h2 em{color:#e8a583}
+  .foot p{font-family:system-ui,sans-serif;color:#cfc3a8;line-height:1.65;max-width:560px;margin-bottom:28px}
+  .foot .cta-row{margin-top:0}
+  .foot .fine{margin-top:48px;padding-top:20px;border-top:1px solid rgba(245,238,221,.25);font-family:system-ui,sans-serif;font-size:12px;color:#b8ae99;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+</style>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="header wrap">
-<a class="wordmark" href="#home" aria-label="Pracheth Singh home">PS<span>.</span>
-</a>
-<nav aria-label="Main navigation">
-<a href="#work">Work</a>
-<a href="#about">About</a>
-<a href="#knowledge">Knowledge</a>
-<a href="#contact">Contact <span>↗</span>
-</a>
-</nav>
-<a class="header-link" href="https://github.com/Prachethsingh" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-</header>
-<main id="main">
-<section class="era-journey" id="home" aria-label="From early computing to the AI era">
-  <div class="era-stage">
-    <canvas id="era-canvas" aria-hidden="true"></canvas>
-    <div class="era-grain" aria-hidden="true"></div>
-    <div class="era-top"><span>PRACHETH SINGH / AN ENGINEERING JOURNEY</span><a href="#work">Skip to projects ↘</a></div>
-    <div class="era-copy era-copy--past">
-      <p class="eyebrow">01 / THE MACHINE AGE</p>
-      <h1>It started<br>with a <em>command.</em></h1>
-      <p>A cursor. A circuit. A possibility.<br>Scroll into the story of computing.</p>
+<div id="progress"></div>
+<a id="brand" href="#top">Pracheth Singh</a>
+<a id="hire" href="mailto:prachethsingh@gmail.com">AVAILABLE JAN–JUN 2027</a>
+<div id="counter">01 / 04</div>
+<main id="top">
+<section class="scene" aria-label="Introduction">
+  <div class="bg" style="background-image:url('assets/ai-scenes/hero.webp')"></div><div class="shade"></div>
+  <div class="content">
+    <div class="kicker">APPLIED AI &amp; ENGINEERING · BENGALURU</div>
+    <h1>Pracheth<br>Singh<em>.</em></h1>
+    <p class="sub">I build AI that people can actually use — agents, accessible technology, and backends that hold up in production.</p>
+  </div>
+  <div class="scroll-hint">SCROLL ↓</div>
+</section>
+<section class="scene" aria-label="Smart Alert and Setu">
+  <div class="bg" style="background-image:url('assets/ai-scenes/lab.webp')"></div><div class="shade"></div>
+  <div class="content">
+    <div class="kicker">01 · FEATURED — 1ST PLACE, DSATM EXHIBITION 2026</div>
+    <h2>Sound becomes<br><em>an alert.</em></h2>
+    <p class="sub">An AI smart-alert system for deaf people: an ESP32 node classifies doorbells, alarms and sirens, and a wearable delivers the alert by light, screen and vibration — GPS SOS if there's no response in 20 seconds. Plus <a href="https://setu-voice-bridge.vercel.app" target="_blank" rel="noopener">Setu</a>, my live voice bridge for deaf users.</p>
+    <div class="stat-row">
+      <div class="stat"><b>98.80%</b><span>ACCURACY</span></div>
+      <div class="stat"><b>IEEE</b><span>ICOIICS 2026 PAPER</span></div>
+      <div class="stat"><b>1st</b><span>PLACE — DSATM</span></div>
     </div>
-    <div class="era-copy era-copy--connected" aria-hidden="true">
-      <p class="eyebrow">02 / THE CONNECTED AGE</p>
-      <h2>Then everything<br>became <em>connected.</em></h2>
-      <p>From isolated instructions to networks of ideas.<br>Software brought the world together.</p>
+    <div class="cta-row"><a class="cta" href="https://setu-voice-bridge.vercel.app" target="_blank" rel="noopener">Open Setu live ↗</a><a class="cta ghost" href="#work">See the work ↓</a></div>
+  </div>
+</section>
+<section class="scene" aria-label="Agent systems">
+  <div class="bg" style="background-image:url('assets/ai-scenes/agent.webp')"></div><div class="shade"></div>
+  <div class="content">
+    <div class="kicker">02 · AGENT SYSTEMS — LIVE</div>
+    <h2>An agent that<br><em>remembers.</em></h2>
+    <p class="sub">A memory-augmented, self-learning AI agent platform: it plans, executes, evaluates its own work — and keeps what it learned. Also shipped live: <a href="https://qa-copilot.vercel.app" target="_blank" rel="noopener">QA Copilot</a>, an <a href="https://mini-operations-erp-nine.vercel.app" target="_blank" rel="noopener">operations ERP</a>, and <a href="https://celluloid-cafe.vercel.app" target="_blank" rel="noopener">The Celluloid Cafe</a>.</p>
+    <div class="meta"><span>FastAPI</span><span>Qdrant</span><span>React</span><span>PostgreSQL</span><span>Docker</span><span>AWS</span></div>
+    <div class="cta-row"><a class="cta" href="https://self-learning-ai-agent-one.vercel.app" target="_blank" rel="noopener">Try the agent ↗</a></div>
+  </div>
+</section>
+<section class="scene" aria-label="Open to work">
+  <div class="bg" style="background-image:url('assets/ai-scenes/rooftop.webp')"></div><div class="shade"></div>
+  <div class="content">
+    <div class="kicker">03 · OPEN TO WORK</div>
+    <h2>Let's build<br><em>something real.</em></h2>
+    <p class="sub">Final-year B.E. AI/ML at DSATM (CGPA 8.22), graduating 2027. Looking for a 6-month internship, January–June 2027 — AI/ML, backend, or software engineering.</p>
+    <div class="cta-row">
+      <a class="cta" href="mailto:prachethsingh@gmail.com">prachethsingh@gmail.com</a>
+      <a class="cta ghost" href="https://www.linkedin.com/in/pracheth-singh" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="cta ghost" href="https://github.com/Prachethsingh" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
-    <div class="era-copy era-copy--ai" aria-hidden="true">
-      <p class="eyebrow">03 / THE INTELLIGENCE AGE</p>
-      <h2>Now we build<br>what comes <em>next.</em></h2>
-      <p>I’m Pracheth. I connect AI, software, and the physical world.<br>Explore the systems I’m learning to build.</p>
-      <a class="era-project-link" href="#work" tabindex="-1">Enter my work ↗</a>
+  </div>
+</section>
+<div class="proof" id="proof">
+  <section class="wrap" id="work">
+    <div class="eyebrow">SELECTED WORK</div>
+    <h2>Proof, <em>not promises.</em></h2>
+    <p class="lede">Real systems with live demos you can click — accessible AI, agent platforms, and full-stack software shipped end to end.</p>
+    <div class="cards">
+      <article class="card"><div class="k">ACCESSIBLE AI · 1ST PLACE</div><h3>AI Smart Alert System for Deaf People</h3><p>ESP32 node with dual microphones classifies alarms, doorbells and sirens at 98.80% accuracy and alerts a wearable over ESP-NOW — OLED, LED and haptics, with GPS SOS escalation after 20 seconds unacknowledged. 1st Place, DSATM Project Exhibition 2026; paper presented at ICOIICS 2026 (IEEE).</p><div class="tags"><i>Audio ML</i><i>ESP32</i><i>ESP-NOW</i><i>IoT</i></div><div class="links"><a href="#gallery">Photo gallery ↓</a><a href="https://github.com/Prachethsingh" target="_blank" rel="noopener">GitHub ↗</a></div></article>
+      <article class="card"><div class="k">SPEECH BRIDGE · LIVE</div><h3>Setu — Voice Bridge for Deaf Users</h3><p>Live captions one way, spoken replies the other — two-way conversation in Indian languages. Built solo: FastAPI REST + WebSocket backend, Prisma speech-to-text, Timbre text-to-speech, deployed on Vercel.</p><div class="tags"><i>FastAPI</i><i>STT / TTS</i><i>WebSocket</i></div><div class="links"><a href="https://setu-voice-bridge.vercel.app" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/Prachethsingh" target="_blank" rel="noopener">GitHub ↗</a></div></article>
+      <article class="card"><div class="k">AGENT SYSTEMS · LIVE</div><h3>Memory-Augmented Self-Learning AI Agent</h3><p>An agent platform that plans, executes, evaluates its own work and remembers what it learned. Bring your own key and run the loop in the browser.</p><div class="tags"><i>FastAPI</i><i>Qdrant</i><i>Redis</i><i>React</i></div><div class="links"><a href="https://self-learning-ai-agent-one.vercel.app" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/Prachethsingh" target="_blank" rel="noopener">GitHub ↗</a></div></article>
+      <article class="card"><div class="k">AI TOOLING · LIVE</div><h3>QA Copilot</h3><p>An AI copilot for QA workflows — ask questions, get grounded answers, and speed up the testing loop.</p><div class="tags"><i>LLMs</i><i>RAG</i><i>React</i></div><div class="links"><a href="https://qa-copilot.vercel.app" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/Prachethsingh" target="_blank" rel="noopener">GitHub ↗</a></div></article>
+      <article class="card"><div class="k">FULL-STACK · LIVE</div><h3>Operations ERP + CRM</h3><p>Full-stack operations ERP and companion CRM — auth, role-based access, inventory and customer workflows, Dockerised with CI.</p><div class="tags"><i>React</i><i>PostgreSQL</i><i>Docker</i><i>RBAC</i></div><div class="links"><a href="https://mini-operations-erp-nine.vercel.app" target="_blank" rel="noopener">ERP demo ↗</a><a href="https://mini-erp-crm-ruddy-six.vercel.app" target="_blank" rel="noopener">CRM demo ↗</a></div></article>
+      <article class="card"><div class="k">FULL-STACK · LIVE</div><h3>The Celluloid Cafe</h3><p>A cinema-themed web experience — browse, discover and explore films in a cafe-style interface.</p><div class="tags"><i>React</i><i>TypeScript</i><i>APIs</i></div><div class="links"><a href="https://celluloid-cafe.vercel.app" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/Prachethsingh" target="_blank" rel="noopener">GitHub ↗</a></div></article>
+      <article class="card wide"><div class="k">AI PRODUCT · LIVE</div><h3>MeetingDebt</h3><p>Turns meeting talk into tracked commitments — what was promised, by whom, and what's still owed.</p><div class="tags"><i>LLMs</i><i>FastAPI</i><i>React</i></div><div class="links"><a href="https://meetingdebt-weld.vercel.app" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/Prachethsingh" target="_blank" rel="noopener">GitHub ↗</a></div></article>
     </div>
-    <div class="era-world" aria-hidden="true">
-      <div class="terminal-shell">
-        <div class="terminal-top"><span>PS / PERSONAL COMPUTER</span><span>POWER ●</span></div>
-        <div class="terminal-screen"><div class="terminal-scanlines"></div><p>PRACHETH SYSTEMS [VERSION 1.0]</p><p>INITIALIZING A NEW PERSPECTIVE…</p><pre>&gt; curiosity.exe
-[ OK ] HARDWARE
-[ OK ] SOFTWARE
-[ .. ] INTELLIGENCE
-
-&gt; scroll_to_explore<span class="terminal-cursor">_</span></pre><div class="terminal-grid"></div></div>
-        <div class="terminal-bottom"><span>INPUT → PROCESS → POSSIBILITY</span><i></i><i></i><i></i></div>
+  </section>
+  <section class="wrap" id="gallery">
+    <div class="eyebrow">SMART ALERT / IN PICTURES</div>
+    <h2>The winning build, <em>up close.</em></h2>
+    <p class="lede">1st Place at the DSATM Project Exhibition 2026 — the team, the hardware, and the alerts it sends.</p>
+    <div class="gallery">
+      <figure><img src="assets/smart-alert/team.webp" alt="Pracheth and team receiving the 1st Place certificate" loading="lazy"><figcaption>THE TEAM — 1ST PLACE, DSATM PROJECT EXHIBITION 2026</figcaption></figure>
+      <figure><img src="assets/smart-alert/demo.webp" alt="Live demo of the Smart Alert system" loading="lazy"><figcaption>LIVE DEMO — SOUND BECOMES AN ALERT</figcaption></figure>
+      <figure><img src="assets/smart-alert/wearable.webp" alt="Wearable unit with OLED display on a breadboard" loading="lazy"><figcaption>THE WEARABLE — OLED, LED &amp; HAPTIC ALERTS</figcaption></figure>
+      <figure><img src="assets/smart-alert/fixed-node.webp" alt="Fixed ESP32 node with microphones and sensors" loading="lazy"><figcaption>THE FIXED NODE — MICS &amp; SENSORS</figcaption></figure>
+      <figure><img src="assets/smart-alert/architecture.webp" alt="Smart Alert system architecture diagram" loading="lazy"><figcaption>SYSTEM ARCHITECTURE</figcaption></figure>
+      <figure><img src="assets/smart-alert/winner-certificate.webp" alt="Winner certificate" loading="lazy"><figcaption>WINNER CERTIFICATE</figcaption></figure>
+      <figure><img src="assets/smart-alert/alert-messages.webp" alt="Alert messages for doorbell and fire" loading="lazy"><figcaption>ALERTS — DOORBELL &amp; FIRE, DELIVERED</figcaption></figure>
+      <figure><img src="assets/smart-alert/sos-escalation.webp" alt="SOS escalation message with GPS location" loading="lazy"><figcaption>SOS ESCALATION — NO ACK IN 20S, GPS SENT</figcaption></figure>
+    </div>
+  </section>
+  <section class="wrap">
+    <div class="cols">
+      <div>
+        <div class="eyebrow">EXPERIENCE</div>
+        <h2>Where I've <em>shipped.</em></h2>
+        <div class="entry"><div class="when">JAN – MAY 2026</div><h3>Software Engineer Intern — Arohan</h3><p>Hasprana Health Care Solutions. Built on a production healthtech platform — payment-gateway integration and production deployments serving real users.</p></div>
+        <div class="entry"><div class="when">JAN – APR 2024</div><h3>Electrical Maintenance Intern — Suprajit Automotive</h3><p>Hands-on electrical maintenance in an automotive manufacturing environment — the hardware grounding behind my embedded work.</p></div>
       </div>
-      <div class="network-window window-one"><span>01 / INPUT</span><b>Signals become data.</b><div class="window-bars"></div></div>
-      <div class="network-window window-two"><span>02 / CONNECTION</span><b>Data becomes context.</b><div class="window-code">01001 · 11010 · 00101<br>NODE → EDGE → NETWORK</div></div>
-      <div class="network-window window-three"><span>03 / INTELLIGENCE</span><b>Context becomes possibility.</b><div class="window-orbit"></div></div>
+      <div>
+        <div class="eyebrow">EDUCATION &amp; RESEARCH</div>
+        <h2>Background.</h2>
+        <div class="entry"><div class="when">2024 – 2027</div><h3>B.E. Artificial Intelligence &amp; Machine Learning — DSATM</h3><p>Dayananda Sagar Academy of Technology and Management, Bengaluru. CGPA 8.22, graduating 2027.</p></div>
+        <div class="entry"><div class="when">2021 – 2024</div><h3>Diploma, Electrical &amp; Electronics — PES Polytechnic</h3><p>PES Polytechnic, Shivamogga. Graduated with Distinction.</p></div>
+        <div class="entry"><div class="when">RESEARCH</div><h3>ICOIICS 2026 (IEEE) · Springer AIED</h3><p>Co-authored the Smart Alert paper presented at ICOIICS 2026, and a chapter in the Springer book series: “Literature Survey in AI in Education (AIED)”, 2025.</p></div>
+      </div>
     </div>
-    <div class="era-bottom"><span class="era-scroll-hint">SCROLL TO ENTER ↓</span><div class="era-chapters"><span class="active">01 — COMMAND</span><span>02 — CONNECTION</span><span>03 — INTELLIGENCE</span></div><span id="era-percent">000%</span></div>
-    <div class="era-progress"><div></div></div>
-  </div>
-</section>
-<section class="section wrap" id="work">
-<div class="section-heading">
-<div>
-<p class="eyebrow accent">01 / SELECTED WORK</p>
-<h2>Ideas made tangible.</h2>
-</div>
-<p>From intelligent agents to accessible technology.<br>A selection of work across software and hardware.</p>
-</div>
-<div class="filter-bar" role="group" aria-label="Filter projects">
-<button class="active" data-filter="all" aria-pressed="true">All work <small>05</small>
-</button>
-<button data-filter="ai" aria-pressed="false">AI & machine learning</button>
-<button data-filter="software" aria-pressed="false">Software systems</button>
-<button data-filter="data" aria-pressed="false">Data & simulation</button>
-</div>
-<div id="projects" class="project-grid">
-</div>
-<p class="work-footer">More experiments, source code, and ongoing work. <a href="https://github.com/Prachethsingh" target="_blank" rel="noopener noreferrer">Explore GitHub ↗</a>
-</p>
-</section>
-<section class="section wrap repository-section" id="repositories" aria-labelledby="repository-title">
-  <div class="section-heading">
-    <div>
-      <p class="eyebrow accent">SOURCE / PUBLIC REPOSITORIES</p>
-      <h2 id="repository-title">An open workbench.</h2>
+  </section>
+  <section class="wrap">
+    <div class="eyebrow">SKILLS</div>
+    <h2>The <em>toolkit.</em></h2>
+    <p class="lede">Applied AI on top, reliable engineering underneath.</p>
+    <div class="skill-groups">
+      <div class="skill"><h3>AI / ML</h3><div class="tags"><i>RAG</i><i>Agentic AI</i><i>Hugging Face LLMs</i><i>TensorFlow</i><i>Audio ML</i><i>Qdrant</i></div></div>
+      <div class="skill"><h3>BACKEND &amp; INFRA</h3><div class="tags"><i>Python</i><i>FastAPI</i><i>PostgreSQL</i><i>Redis</i><i>Docker</i><i>AWS</i></div></div>
+      <div class="skill"><h3>FRONTEND &amp; HARDWARE</h3><div class="tags"><i>React</i><i>TypeScript</i><i>ESP32</i><i>ESP-NOW</i><i>IoT Sensors</i></div></div>
     </div>
-    <p>Projects, experiments, and learning repositories.<br>Directory checked on 17 November 2026.</p>
-  </div>
-  <label for="repository-search">Find a repository</label>
-  <input id="repository-search" type="search" placeholder="Search by name…" autocomplete="off">
-  <p id="repository-status" class="eyebrow muted" role="status" aria-live="polite"></p>
-  <div id="repository-list" class="repository-list"></div>
-  <p class="muted repository-note">Repository availability does not imply a completed or production-ready application.</p>
-</section>
-<section class="about-section" id="about">
-<div class="wrap about-grid">
-<div>
-<p class="eyebrow accent">02 / THE PERSON BEHIND THE WORK</p>
-<h2>Curious by nature.<br>
-<em>Engineer by practice.</em>
-</h2>
-<figure class="about-portrait">
-  <img src="assets/pracheth-portrait.webp" alt="Pracheth Singh wearing a navy blazer and white shirt" width="1024" height="1280" loading="lazy" decoding="async">
-  <figcaption><span>PRACHETH SINGH</span><span>BENGALURU, INDIA</span></figcaption>
-</figure>
+  </section>
+  <footer>
+    <div class="foot">
+      <h2>Have something<br><em>worth building?</em></h2>
+      <p>I'm looking for a 6-month internship, January–June 2027, in AI/ML, backend or software engineering — and I'm happy to walk through any demo above live.</p>
+      <div class="cta-row">
+        <a class="cta" href="mailto:prachethsingh@gmail.com">prachethsingh@gmail.com</a>
+        <a class="cta ghost" href="resume.html">Résumé</a>
+        <a class="cta ghost" href="https://www.linkedin.com/in/pracheth-singh" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="cta ghost" href="https://github.com/Prachethsingh" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+      <div class="fine"><span>© 2026 Pracheth Singh · Bengaluru, India</span><span>Applied AI &amp; Engineering</span></div>
+    </div>
+  </footer>
 </div>
-<div class="about-copy">
-<p class="lead">My path started with electrical engineering. Today, I’m studying how to make machines perceive, reason, and help.</p>
-<p>I’m Pracheth, a B.E. Artificial Intelligence & Machine Learning student at Dayananda Sagar Academy of Technology and Management in Bengaluru, graduating in 2027.</p>
-<p>My interests sit where applied AI meets useful software: memory-augmented agents, computer vision, accessible technology, and reliable backend systems. My electrical engineering background also keeps me close to sensors, robotics, and the physical world.</p>
-<div class="about-links">
-<a href="https://www.linkedin.com/in/pracheth-singh/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-<a href="resume.html" target="_blank">View résumé ↗</a>
-</div>
-<div class="facts">
-<div>
-<strong>2027</strong>
-<span>Expected B.E. graduation</span>
-</div>
-<div>
-<strong>8.22</strong>
-<span>B.E. CGPA</span>
-</div>
-<div>
-<strong>AI + EEE</strong>
-<span>A cross-disciplinary foundation</span>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section class="section wrap" id="knowledge">
-<div class="section-heading">
-<div>
-<p class="eyebrow accent">03 / KNOWLEDGE & PRACTICE</p>
-<h2>A connected toolkit.</h2>
-</div>
-<p>Tools used in my work, alongside topics<br>I’m studying and exploring.</p>
-</div>
-<div id="skills" class="skills-grid">
-</div>
-<details class="study-details">
-<summary>Explore study topics & experiments <span>+</span>
-</summary>
-<div id="study-topics">
-</div>
-<p class="muted">A record of topics explored, not a complete academic transcript or a claim of proficiency in every tool.</p>
-</details>
-</section>
-<section class="section wrap" id="experience">
-<div class="section-heading">
-<div>
-<p class="eyebrow accent">04 / EXPERIENCE</p>
-<h2>Learning in the real world.</h2>
-</div>
-</div>
-<div class="timeline">
-<article>
-<span class="eyebrow">JAN — JUN 2026</span>
-<div>
-<h3>Software Engineer Intern</h3>
-<p class="organization">Arohan · Hasprana Health Care Solutions</p>
-<p>Supported healthtech platform development and payment-gateway integration. Worked across product, marketing, and HR teams on elder-care and wearable-related services.</p>
-<p>Managed domain, cPanel, and deployment infrastructure for a platform using React, Node.js, Python, Docker, and AWS.</p>
-</div>
-<span class="timeline-type">SOFTWARE</span>
-</article>
-<article>
-<span class="eyebrow">JAN — APR 2024</span>
-<div>
-<h3>Electrical Maintenance Intern</h3>
-<p class="organization">Suprajit Automotive Limited · Bengaluru</p>
-<p>Assisted with technical documentation and manufacturing process understanding in an industrial environment.</p>
-</div>
-<span class="timeline-type">ENGINEERING</span>
-</article>
-</div>
-</section>
-<section class="section wrap education-section" id="education">
-<div>
-<p class="eyebrow accent">05 / FOUNDATION</p>
-<h2>Education.</h2>
-</div>
-<div class="education-list">
-<article>
-<span>2024 — 2027 · EXPECTED</span>
-<h3>B.E. Artificial Intelligence & Machine Learning</h3>
-<p>Dayananda Sagar Academy of Technology and Management, Bengaluru</p>
-<b>CGPA 8.22</b>
-</article>
-<article>
-<span>2021 — 2024</span>
-<h3>Diploma in Electrical & Electronics Engineering</h3>
-<p>PES Institute of Technology and Management, Shivamogga</p>
-<b>CGPA 8.35</b>
-</article>
-<details>
-<summary>Earlier education <span>+</span>
-</summary>
-<p>Class XII · State Board, Commerce · 2021 · 79%</p>
-<p>Class X · State Board · 2019 · 72.16%</p>
-</details>
-</div>
-</section>
-<section class="section wrap" id="research">
-<div class="section-heading">
-<div>
-<p class="eyebrow accent">06 / BEYOND THE CODE</p>
-<h2>Research. Teams. Community.</h2>
-</div>
-</div>
-<div class="recognition-grid">
-<article>
-<span class="eyebrow">01 / RESEARCH &amp; AWARD</span>
-<h3>Smart alerts, recognised</h3>
-<p>Won <strong>1st Place at the DSATM Project Exhibition (Open Day 2026)</strong> for the AI-IoT smart alert system for deaf people — 98.80% audio classification accuracy. Our paper on the system was <strong>presented at ICOIICS 2026, an IEEE conference</strong>. Also co-authored “Literature Survey in AI in Education (AIED)” in a Springer book series.</p>
-</article>
-<article>
-<span class="eyebrow">02 / HACKATHON</span>
-<h3>Healthcare, reimagined</h3>
-<p>1st Runner-up at the SSCE Healthcare Hackathon for a genotype and drug-interaction analysis system.</p>
-<small>Achievement recorded in my résumé.</small>
-</article>
-<article>
-<span class="eyebrow">03 / COLLABORATION</span>
-<h3>Engineering together</h3>
-<p>Contributed CNN, image-processing, and Raspberry Pi work to the SEVC autonomous car project, and steering-actuation research with Vulcan Racing Club.</p>
-</article>
-<article>
-<span class="eyebrow">04 / COMMUNITY</span>
-<h3>Making room for ideas</h3>
-<p>Event organisation with student and technical communities, including Bridge Ally 4.0 and ALMATRON.</p>
-</article>
-</div>
-<div class="smart-gallery" id="smart-alert-gallery">
-  <p class="eyebrow accent">SMART ALERT / IN PICTURES</p>
-  <h3>The winning build, up close.</h3>
-  <p class="muted">1st Place at the DSATM Project Exhibition (Open Day 2026) — the team, the hardware, and the alerts it sends.</p>
-  <div class="smart-gallery-grid">
-    <figure><img src="assets/smart-alert/team.webp" alt="Smart Alert team receiving the 1st Place certificate at the DSATM Project Exhibition" width="1200" height="900" loading="lazy" decoding="async"><figcaption>THE TEAM — 1ST PLACE, DSATM PROJECT EXHIBITION 2026</figcaption></figure>
-    <figure><img src="assets/smart-alert/demo.webp" alt="Live demonstration of the smart alert system" width="1200" height="675" loading="lazy" decoding="async"><figcaption>LIVE DEMO — SOUND BECOMES AN ALERT</figcaption></figure>
-    <figure><img src="assets/smart-alert/wearable.webp" alt="ESP32 wearable alert prototype on a breadboard, with OLED display" width="1200" height="1092" loading="lazy" decoding="async"><figcaption>THE WEARABLE — OLED, LED &amp; HAPTIC ALERTS</figcaption></figure>
-    <figure><img src="assets/smart-alert/fixed-node.webp" alt="ESP32 fixed sensing node with microphones and sensors" width="843" height="1200" loading="lazy" decoding="async"><figcaption>THE FIXED NODE — MICS &amp; SENSORS</figcaption></figure>
-    <figure><img src="assets/smart-alert/architecture.webp" alt="Smart alert system architecture diagram" width="742" height="453" loading="lazy" decoding="async"><figcaption>SYSTEM ARCHITECTURE</figcaption></figure>
-    <figure><img src="assets/smart-alert/winner-certificate.webp" alt="1st Place winner certificate from the DSATM Project Exhibition" width="840" height="1200" loading="lazy" decoding="async"><figcaption>WINNER CERTIFICATE</figcaption></figure>
-    <figure><img src="assets/smart-alert/alert-messages.webp" alt="Smart alert notifications showing a doorbell detection and a fire alert" width="714" height="1083" loading="lazy" decoding="async"><figcaption>ALERTS — DOORBELL &amp; FIRE, DELIVERED</figcaption></figure>
-    <figure><img src="assets/smart-alert/sos-escalation.webp" alt="SOS escalation message with live GPS location, sent when an alert is not acknowledged within 20 seconds; emergency contact number blurred" width="714" height="952" loading="lazy" decoding="async"><figcaption>SOS ESCALATION — NO ACK IN 20S, GPS SENT</figcaption></figure>
-  </div>
-</div>
-<div class="community-feature">
-  <figure class="event-photo">
-    <img src="assets/pracheth-connect-event.webp" alt="Pracheth at AWS Future Builders Connect in Bengaluru, holding an event booklet" width="1024" height="1280" loading="lazy" decoding="async">
-    <figcaption>AWS FUTURE BUILDERS CONNECT / BENGALURU</figcaption>
-  </figure>
-  <div class="community-feature-copy">
-    <p class="eyebrow accent">PEOPLE / IDEAS / CONNECTIONS</p>
-    <h3>Beyond the screen.</h3>
-    <p>Attending <strong>AWS Future Builders Connect in Bengaluru</strong> gave me an opportunity to step beyond coursework and personal projects, exchange ideas, and connect with people who share my interest in technology.</p>
-    <p>As an AI/ML student, I’m interested in how an idea becomes a usable application. Building a model is one part of that process; deploying it, managing data, and making it accessible to users are equally important. The experience strengthened my interest in cloud computing and its role in bringing AI applications into practical use.</p>
-    <p>I left with fresh perspectives and more motivation to keep experimenting, improve my engineering skills, and learn from the wider technology community.</p>
-    <a href="https://www.linkedin.com/in/pracheth-singh/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a>
-  </div>
-</div>
-</section>
-<section class="section wrap experiments" id="experiments-section">
-<p class="eyebrow accent">07 / THE WORKBENCH</p>
-<h2>Always exploring.</h2>
-<p class="muted">Project discussions and experiments at different stages. Completion and repository links are still being documented.</p>
-<div id="experiments">
-</div>
-</section>
-<section class="contact-section" id="contact">
-<div class="wrap">
-<p class="eyebrow">08 / LET’S CONNECT</p>
-<h2>Have something<br>
-<em>worth building?</em>
-</h2>
-<a class="email-link" href="mailto:prachethsingh@gmail.com">prachethsingh@gmail.com <span>↗</span>
-</a>
-<div class="contact-bottom">
-<p>Seeking a 6-month internship for Jan–Jun 2027 (final semester),<br>and early-career opportunities in applied AI and software engineering.</p>
-<div>
-<a href="https://github.com/Prachethsingh" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-<a href="https://www.linkedin.com/in/pracheth-singh/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-<a href="resume.html" target="_blank">Résumé ↗</a>
-</div>
-</div>
-</div>
-</section>
 </main>
-<footer class="wrap footer">
-<a class="wordmark" href="#home">PS<span>.</span>
-</a>
-<span>© <span id="year">
-</span> Pracheth Singh</span>
-<a href="#home">Back to top ↑</a>
-</footer>
-<dialog id="project-dialog" aria-labelledby="dialog-title">
-<button class="dialog-close" aria-label="Close project details">✕</button>
-<div id="project-detail">
-</div>
-</dialog>
-
-<button id="chat-launcher" class="chat-launcher" aria-haspopup="dialog" aria-controls="chat-dialog" aria-expanded="false">Ask about Pracheth <span aria-hidden="true">↗</span></button>
-<dialog id="chat-dialog" aria-labelledby="chat-title" aria-describedby="chat-description">
-  <header class="chat-header">
-    <div><p class="eyebrow accent">PORTFOLIO / Q&amp;A</p><h2 id="chat-title">A little more context.</h2></div>
-    <button id="chat-close" aria-label="Close portfolio assistant">✕</button>
-  </header>
-  <p id="chat-description">Source-linked answers from this portfolio. Retrieval mode · no generative model connected.</p>
-  <div class="chat-suggestions" aria-label="Suggested questions">
-    <button data-question="What projects has Pracheth built?">Projects</button>
-    <button data-question="Tell me about education and graduation">Education</button>
-    <button data-question="What internship experience does he have?">Experience</button>
-    <button data-question="How can I contact Pracheth?">Contact</button>
-  </div>
-  <div id="chat-messages" role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversation"></div>
-  <form id="chat-form">
-    <label for="chat-question">Your question</label>
-    <div class="chat-input-row"><input id="chat-question" name="question" placeholder="Ask about a project or skill…" maxlength="500" required autocomplete="off"><button type="submit">Send ↗</button></div>
-  </form>
-  <div class="chat-footer"><span>Messages stay in this page and clear on reload.</span><button id="chat-clear">Clear chat</button></div>
-</dialog>
-
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+(function () {
+  var counter = document.getElementById('counter');
+  var scenes = document.querySelectorAll('.scene');
+  if ('IntersectionObserver' in window) {
+    var proof = document.getElementById('proof');
+    new IntersectionObserver(function (entries) {
+      counter.style.opacity = entries[0].isIntersecting ? '0' : '1';
+    }, { threshold: 0.02 }).observe(proof);
+  }
+  // Scene counter works with or without GSAP.
+  if ('IntersectionObserver' in window) {
+    var sceneIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          var i = Array.prototype.indexOf.call(scenes, e.target);
+          counter.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(scenes.length).padStart(2, '0');
+        }
+      });
+    }, { threshold: 0.55 });
+    scenes.forEach(function (sc) { sceneIO.observe(sc); });
+  }
+  // Content is fully readable without GSAP; animation only enhances.
+  if (!window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  scenes.forEach(function (scene, i) {
+    var bg = scene.querySelector('.bg');
+    var content = scene.querySelector('.content');
+    gsap.fromTo(bg, { scale: 1.18, yPercent: -4 }, {
+      scale: 1.02, yPercent: 4, ease: 'none',
+      scrollTrigger: { trigger: scene, start: 'top bottom', end: 'bottom top', scrub: true }
+    });
+    gsap.fromTo(content.children, { y: 60, opacity: 0 }, {
+      y: 0, opacity: 1, duration: 1, stagger: 0.12, ease: 'power3.out',
+      scrollTrigger: { trigger: scene, start: 'top 55%' }
+    });
+    ScrollTrigger.create({
+      trigger: scene, start: 'top center', end: 'bottom center',
+      onToggle: function (self) {
+        if (self.isActive) {
+          counter.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(scenes.length).padStart(2, '0');
+        }
+      }
+    });
+  });
+  gsap.to('#progress', {
+    width: '100%', ease: 'none',
+    scrollTrigger: { start: 0, end: 'max', scrub: 0.3 }
+  });
+})();
+</script>
 </body>
 </html>
