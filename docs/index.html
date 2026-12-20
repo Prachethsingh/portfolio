@@ -224,11 +224,23 @@ footer small{display:block;margin-top:44px;color:var(--ink-faint);font-size:11px
 
 .gallery-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:70px}
 .gallery-strip figure{overflow:hidden;border-radius:10px;border:1px solid rgba(245,241,234,.14)}
-.gallery-strip img{width:100%;height:150px;object-fit:cover;display:block;filter:saturate(.92)}
+.gallery-strip img{width:100%;height:150px;object-fit:cover;display:block;filter:saturate(.92);cursor:zoom-in}
+.gallery-strip img:focus-visible{outline:2px solid #c9a35c;outline-offset:-2px}
 .gallery-strip figcaption{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-faint);padding:9px 11px}
+.gallery-strip figure.gallery-wide{grid-column:1/-1}
+.gallery-strip figure.gallery-wide img{width:100%;height:auto;max-height:none;object-fit:contain;background:rgba(245,241,234,.04)}
 .event-gallery{grid-template-columns:repeat(3,1fr);margin-top:22px}
 .event-photo{width:100%;max-width:230px;border-radius:10px;border:1px solid rgba(245,241,234,.16);display:block;margin:0 0 16px}
-@media(max-width:760px){.gallery-strip{grid-template-columns:repeat(2,1fr)}.gallery-strip img{height:120px}}
+@media(max-width:760px){.gallery-strip{grid-template-columns:repeat(2,1fr)}.gallery-strip img{height:120px}.gallery-strip figure.gallery-wide img{height:auto}}
+/* click-to-enlarge lightbox */
+.lightbox{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(3,5,12,.94);backdrop-filter:blur(10px)}
+.lightbox.open{display:flex}
+.lightbox figure{max-width:min(1100px,100%);max-height:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
+.lightbox img{max-width:100%;max-height:calc(100dvh - 110px);width:auto;height:auto;object-fit:contain;border-radius:10px;border:1px solid rgba(245,241,234,.18);box-shadow:0 24px 80px rgba(0,0,0,.55)}
+.lightbox figcaption{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-dim);text-align:center}
+.lightbox-close{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(245,241,234,.35);background:rgba(0,0,0,.35);color:var(--ink);font-size:24px;line-height:1;display:grid;place-items:center}
+.lightbox-close:hover,.lightbox-close:focus-visible{background:rgba(245,241,234,.14);outline:2px solid #c9a35c;outline-offset:2px}
+body.lightbox-open{overflow:hidden}
 </style>
 </head>
 <body>
@@ -435,7 +447,16 @@ footer small{display:block;margin-top:44px;color:var(--ink-faint);font-size:11px
 
 
   <h3 style="margin-top:80px">Smart Alert · In Pictures</h3>
-  <div class="gallery-strip"><figure><img src="assets/smart-alert/team.webp" alt="Smart Alert — Team · 1st Place" loading="lazy"><figcaption>Team · 1st Place</figcaption></figure><figure><img src="assets/smart-alert/demo.webp" alt="Smart Alert — Live Demo" loading="lazy"><figcaption>Live Demo</figcaption></figure><figure><img src="assets/smart-alert/wearable.webp" alt="Smart Alert — Wearable Node" loading="lazy"><figcaption>Wearable Node</figcaption></figure><figure><img src="assets/smart-alert/fixed-node.webp" alt="Smart Alert — Fixed Node, ESP32 enclosure with LED and sensors" loading="lazy"><figcaption>Fixed Node · ESP32 Enclosure</figcaption></figure><figure><img src="assets/smart-alert/architecture.webp" alt="Smart Alert — Architecture" loading="lazy"><figcaption>Architecture</figcaption></figure><figure><img src="assets/smart-alert/winner-certificate.webp" alt="Smart Alert — Winner Certificate" loading="lazy"><figcaption>Winner Certificate</figcaption></figure><figure><img src="assets/smart-alert/alert-messages.webp" alt="Smart Alert — Alert Messages" loading="lazy"><figcaption>Alert Messages</figcaption></figure><figure><img src="assets/smart-alert/sos-escalation.webp" alt="Smart Alert — SOS Escalation" loading="lazy"><figcaption>SOS Escalation</figcaption></figure></div>
+  <div class="gallery-strip smart-alert-gallery">
+    <figure><img src="assets/smart-alert/team.webp" alt="Project team celebrating first place at the DSATM Project Exhibition" loading="lazy"><figcaption>Team · 1st Place</figcaption></figure>
+    <figure><img src="assets/smart-alert/demo.webp" alt="Live demonstration of the alert system" loading="lazy"><figcaption>Live Demo</figcaption></figure>
+    <figure><img src="assets/smart-alert/wearable.webp" alt="Wearable alert node prototype" loading="lazy"><figcaption>Wearable Node</figcaption></figure>
+    <figure><img src="assets/smart-alert/fixed-node.webp" alt="Fixed node in an ESP32 enclosure with LED and sensors" loading="lazy"><figcaption>Fixed Node · ESP32 Enclosure</figcaption></figure>
+    <figure><img src="assets/smart-alert/architecture.webp" alt="System architecture diagram" loading="lazy"><figcaption>Architecture</figcaption></figure>
+    <figure><img src="assets/smart-alert/winner-certificate.webp" alt="First-place winner certificate" loading="lazy"><figcaption>Winner Certificate</figcaption></figure>
+    <figure class="gallery-wide"><img src="assets/smart-alert/alert-messages.webp" alt="Alert messages shown in full" loading="lazy"><figcaption>Alert Messages</figcaption></figure>
+    <figure><img src="assets/smart-alert/sos-escalation.webp" alt="SOS escalation screen" loading="lazy"><figcaption>SOS Escalation</figcaption></figure>
+  </div>
 
   <div class="proof-grid">
     <section id="research">
@@ -582,6 +603,14 @@ footer small{display:block;margin-top:44px;color:var(--ink-faint);font-size:11px
     <small>© 2026 Pracheth Singh · Bengaluru · Available Jan–Jun 2027</small>
   </footer>
 </main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image" hidden>
+  <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close enlarged image">&times;</button>
+  <figure>
+    <img id="lightbox-img" src="" alt="">
+    <figcaption id="lightbox-caption"></figcaption>
+  </figure>
+</div>
 
 <script>
 (function(){
@@ -740,6 +769,55 @@ footer small{display:block;margin-top:44px;color:var(--ink-faint);font-size:11px
   }
   setChrome(0);
 })();
+
+/* Gallery / event image lightbox */
+(function(){
+  "use strict";
+  var box=document.getElementById("lightbox");
+  var boxImg=document.getElementById("lightbox-img");
+  var boxCaption=document.getElementById("lightbox-caption");
+  var closeBtn=document.getElementById("lightbox-close");
+  var lastFocus=null;
+  function open(img){
+    var fig=img.closest("figure");
+    var cap=fig?fig.querySelector("figcaption"):null;
+    lastFocus=document.activeElement;
+    boxImg.src=img.currentSrc||img.src;
+    boxImg.alt=img.alt||"";
+    boxCaption.textContent=cap?cap.textContent.trim():(img.alt||"");
+    box.hidden=false;
+    box.classList.add("open");
+    document.body.classList.add("lightbox-open");
+    closeBtn.focus();
+  }
+  function close(){
+    if(box.hidden)return;
+    box.classList.remove("open");
+    box.hidden=true;
+    document.body.classList.remove("lightbox-open");
+    boxImg.removeAttribute("src");
+    boxImg.alt="";
+    boxCaption.textContent="";
+    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  }
+  document.querySelectorAll(".gallery-strip img").forEach(function(img){
+    var fig=img.closest("figure");
+    var cap=fig?fig.querySelector("figcaption"):null;
+    img.tabIndex=0;
+    img.setAttribute("role","button");
+    img.setAttribute("aria-label","Enlarge image: "+(cap?cap.textContent.trim():img.alt));
+    img.addEventListener("click",function(){open(img);});
+    img.addEventListener("keydown",function(e){
+      if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();open(img);}
+    });
+  });
+  closeBtn.addEventListener("click",close);
+  box.addEventListener("click",function(e){if(e.target===box)close();});
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&!box.hidden){e.preventDefault();close();}
+  });
+})();
 </script>
+
 </body>
 </html>
