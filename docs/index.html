@@ -225,6 +225,7 @@ footer small{display:block;margin-top:44px;color:var(--ink-faint);font-size:11px
 .gallery-strip figure{overflow:hidden;border-radius:10px;border:1px solid rgba(245,241,234,.14)}
 .gallery-strip img{width:100%;height:150px;object-fit:cover;display:block;filter:saturate(.92)}
 .gallery-strip figcaption{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-faint);padding:9px 11px}
+.event-gallery{grid-template-columns:repeat(3,1fr);margin-top:22px}
 .event-photo{width:100%;max-width:230px;border-radius:10px;border:1px solid rgba(245,241,234,.16);display:block;margin:0 0 16px}
 @media(max-width:760px){.gallery-strip{grid-template-columns:repeat(2,1fr)}.gallery-strip img{height:120px}}
 </style>
@@ -433,7 +434,7 @@ footer small{display:block;margin-top:44px;color:var(--ink-faint);font-size:11px
 
 
   <h3 style="margin-top:80px">Smart Alert · In Pictures</h3>
-  <div class="gallery-strip"><figure><img src="assets/smart-alert/team.webp" alt="Smart Alert — Team · 1st Place" loading="lazy"><figcaption>Team · 1st Place</figcaption></figure><figure><img src="assets/smart-alert/demo.webp" alt="Smart Alert — Live Demo" loading="lazy"><figcaption>Live Demo</figcaption></figure><figure><img src="assets/smart-alert/wearable.webp" alt="Smart Alert — Wearable Node" loading="lazy"><figcaption>Wearable Node</figcaption></figure><figure><img src="assets/smart-alert/architecture.webp" alt="Smart Alert — Architecture" loading="lazy"><figcaption>Architecture</figcaption></figure><figure><img src="assets/smart-alert/winner-certificate.webp" alt="Smart Alert — Winner Certificate" loading="lazy"><figcaption>Winner Certificate</figcaption></figure><figure><img src="assets/smart-alert/alert-messages.webp" alt="Smart Alert — Alert Messages" loading="lazy"><figcaption>Alert Messages</figcaption></figure><figure><img src="assets/smart-alert/fixed-node.webp" alt="Smart Alert — Fixed Node" loading="lazy"><figcaption>Fixed Node</figcaption></figure><figure><img src="assets/smart-alert/sos-escalation.webp" alt="Smart Alert — SOS Escalation" loading="lazy"><figcaption>SOS Escalation</figcaption></figure></div>
+  <div class="gallery-strip"><figure><img src="assets/smart-alert/team.webp" alt="Smart Alert — Team · 1st Place" loading="lazy"><figcaption>Team · 1st Place</figcaption></figure><figure><img src="assets/smart-alert/demo.webp" alt="Smart Alert — Live Demo" loading="lazy"><figcaption>Live Demo</figcaption></figure><figure><img src="assets/smart-alert/wearable.webp" alt="Smart Alert — Wearable Node" loading="lazy"><figcaption>Wearable Node</figcaption></figure><figure><img src="assets/smart-alert/fixed-node.webp" alt="Smart Alert — Fixed Node, ESP32 enclosure with LED and sensors" loading="lazy"><figcaption>Fixed Node · ESP32 Enclosure</figcaption></figure><figure><img src="assets/smart-alert/architecture.webp" alt="Smart Alert — Architecture" loading="lazy"><figcaption>Architecture</figcaption></figure><figure><img src="assets/smart-alert/winner-certificate.webp" alt="Smart Alert — Winner Certificate" loading="lazy"><figcaption>Winner Certificate</figcaption></figure><figure><img src="assets/smart-alert/alert-messages.webp" alt="Smart Alert — Alert Messages" loading="lazy"><figcaption>Alert Messages</figcaption></figure><figure><img src="assets/smart-alert/sos-escalation.webp" alt="Smart Alert — SOS Escalation" loading="lazy"><figcaption>SOS Escalation</figcaption></figure></div>
 
   <div class="proof-grid">
     <section id="research">
@@ -445,8 +446,17 @@ footer small{display:block;margin-top:44px;color:var(--ink-faint);font-size:11px
     </section>
     <section id="events">
       <h3>Events</h3>
-      <img class="event-photo" src="assets/events/wearedevelopers-bob.webp" alt="Pracheth Singh with the IBM Bob mascot at WeAreDevelopers Conference India, BIEC Bengaluru" loading="lazy">
-      <p><b>WeAreDevelopers Conference India</b> — Day 1, 25 Nov 2026, BIEC Bengaluru. MCP, LLM evaluation and AI-agent sessions; met IBM Bob.<br><br>
+      <p><b>WeAreDevelopers Conference India</b> — Day 1, 25 Nov 2026, BIEC Bengaluru. MCP, LLM evaluation and AI-agent sessions; met IBM Bob.</p>
+      <div class="gallery-strip event-gallery">
+        <figure><img src="assets/events/wearedevelopers-bob.webp" alt="Pracheth Singh with the IBM Bob mascot at WeAreDevelopers Conference India" loading="lazy"><figcaption>With IBM Bob</figcaption></figure>
+        <figure><img src="assets/events/wad-1.webp" alt="Pracheth Singh with friends at the WeAreDevelopers backdrop, BIEC Bengaluru" loading="lazy"><figcaption>Conference Group · Backdrop</figcaption></figure>
+        <figure><img src="assets/events/wad-2.webp" alt="IBM Bob mascot statue at WeAreDevelopers Conference India" loading="lazy"><figcaption>IBM Bob Mascot</figcaption></figure>
+        <figure><img src="assets/events/wad-3.webp" alt="Pracheth Singh with the giant red WeAreDevelopers duck" loading="lazy"><figcaption>The WeAreDevelopers Duck</figcaption></figure>
+        <figure><img src="assets/events/wad-4.webp" alt="WeAreDevelopers and IBM Bob event swag — tote, stickers, bottle and badge" loading="lazy"><figcaption>Event Swag</figcaption></figure>
+        <figure><img src="assets/events/wad-5.webp" alt="Pracheth Singh on the red carpet at the WeAreDevelopers backdrop" loading="lazy"><figcaption>WeAreDevelopers Backdrop</figcaption></figure>
+        <figure><img src="assets/events/wad-6.webp" alt="Main hall at WeAreDevelopers Conference India, BIEC Bengaluru" loading="lazy"><figcaption>Main Hall · BIEC</figcaption></figure>
+      </div>
+      <p style="margin-top:18px">
       <b>AWS Summit Bengaluru</b> — cloud and AI sessions.<br><br>
       Software Engineer Intern, <b>Arohan</b> (Jan–May 2026) — healthtech platform, payment-gateway integration, production deployments.</p>
     </section>
