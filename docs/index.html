@@ -164,7 +164,7 @@ button{font-family:inherit;background:none;border:none;color:inherit;cursor:poin
 .work-row p{font-size:13px;font-weight:300;color:var(--ink-dim);line-height:1.65}
 .work-row a,.work-row em{font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;font-style:normal;white-space:nowrap}
 .work-row a{color:#eec27a}.work-row em{color:var(--ink-faint)}
-.proof-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:50px;margin-top:80px}
+.proof-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:60px;margin-top:80px}
 .proof-grid p{font-size:13.5px;font-weight:300;line-height:1.85;color:var(--ink-dim)}
 .proof-grid b{color:var(--ink);font-weight:500}
 .resume-sec{margin-top:90px}
@@ -185,10 +185,21 @@ button{font-family:inherit;background:none;border:none;color:inherit;cursor:poin
 .ach-grid p{font-size:13.5px;font-weight:300;line-height:1.85;color:var(--ink-dim)}
 .ach-grid b{color:var(--ink);font-weight:500}
 .ach-grid a{color:#eec27a}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:46px 60px}
+.skill-block{border-top:1px solid rgba(245,241,234,.14);padding-top:22px}
+.skill-block .tag{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#c9a35c;display:block;margin-bottom:10px}
+.skill-block h4{font-family:var(--serif);font-weight:500;font-size:22px;margin-bottom:10px}
+.skill-block .tools{font-size:12.5px;font-weight:400;line-height:1.9;color:var(--ink);margin-bottom:10px}
+.skill-block p{font-size:13.5px;font-weight:300;line-height:1.85;color:var(--ink-dim)}
+.skill-block b{color:var(--ink);font-weight:500}
+@media (max-width:1024px){
+  .skills-grid{grid-template-columns:repeat(2,1fr)}
+}
 @media (max-width:760px){
   .exp-row{grid-template-columns:1fr;gap:8px}
   .exp-row .kind{padding-top:0}
   .ach-grid{grid-template-columns:1fr;gap:36px}
+  .skills-grid{grid-template-columns:1fr;gap:36px}
 }
 footer{margin-top:100px;border-top:1px solid rgba(245,241,234,.14);padding-top:56px;text-align:center}
 footer .big{font-family:var(--serif);font-size:clamp(26px,4.4vw,54px);display:inline-block;margin-bottom:26px}
@@ -488,14 +499,50 @@ body.lightbox-open{overflow:hidden}
       <b>AWS Summit Bengaluru</b> — cloud and AI sessions.<br><br>
       Software Engineer Intern, <b>Arohan</b> (Jan–May 2026) — healthtech platform, payment-gateway integration, production deployments.</p>
     </section>
-    <section>
-      <h3>Skills</h3>
-      <p>Python · FastAPI · PostgreSQL · Redis · Qdrant · MongoDB · Docker · AWS · DevOps<br><br>
-      RAG · Agentic AI · Hugging Face LLMs · TensorFlow · Computer Vision · Statistics<br><br>
-      React · TypeScript · ESP32 · ESP-NOW<br><br>
-      Also: SQL · JavaScript · Java · NumPy · Pandas · TFLite · OpenCV · CNNs · Django · Flask · Node.js · Spring Boot · React Native · Git · CI · Automated Testing · OpenAPI</p>
-    </section>
   </div>
+
+  <section class="resume-sec" id="skills">
+    <h3>Skills</h3>
+    <h2>What I build with.</h2>
+    <div class="skills-grid">
+      <article class="skill-block">
+        <span class="tag">01</span>
+        <h4>Backend &amp; APIs</h4>
+        <p class="tools">Python · FastAPI · Node.js · Django · Flask · Spring Boot · OpenAPI · Automated Testing</p>
+        <p>REST and WebSocket backends that ship. <b>Setu</b> runs speech-to-text and text-to-speech over a FastAPI REST + WebSocket backend, <b>MeetingDebt</b> pairs FastAPI with LLMs, and at <b>Arohan</b> I worked on a production healthtech platform — payment-gateway integration included.</p>
+      </article>
+      <article class="skill-block">
+        <span class="tag">02</span>
+        <h4>AI / ML</h4>
+        <p class="tools">RAG · Agentic AI · Hugging Face LLMs · TensorFlow · TFLite · CNNs · Computer Vision · OpenCV · NumPy · Pandas · Statistics</p>
+        <p>Applied models with measured results. The <b>Smart Alert</b> audio model classifies alarms, doorbells and sirens at <b>98.80% accuracy</b>; <b>QA Copilot</b> grounds LLM answers with RAG, and <b>MedResearch RAG</b> cites its sources — or refuses when a claim can't be verified. CNN and image-processing work also went into the SEVC autonomous car.</p>
+      </article>
+      <article class="skill-block">
+        <span class="tag">03</span>
+        <h4>Data</h4>
+        <p class="tools">PostgreSQL · MongoDB · Redis · Qdrant · SQL</p>
+        <p>Relational, document, cache and vector stores, chosen per problem. The <b>Mini Operations ERP + CRM</b> run on PostgreSQL with auth and role-based access; the <b>Self-Learning Agent</b> keeps its long-term memory in Qdrant vector search, with Redis alongside.</p>
+      </article>
+      <article class="skill-block">
+        <span class="tag">04</span>
+        <h4>Frontend &amp; Mobile</h4>
+        <p class="tools">React · TypeScript · JavaScript · React Native · Java</p>
+        <p>Interfaces for the systems above — React frontends for the <b>Self-Learning Agent</b>, <b>QA Copilot</b>, <b>ERP/CRM</b> and <b>MeetingDebt</b>, a TypeScript build for <b>The Celluloid Cafe</b>, and production React work at <b>Arohan</b>. Also build with React Native and Java.</p>
+      </article>
+      <article class="skill-block">
+        <span class="tag">05</span>
+        <h4>Cloud &amp; DevOps</h4>
+        <p class="tools">Docker · AWS · CI · Git · DevOps</p>
+        <p>Deploying, not just developing. The <b>ERP/CRM</b> are Dockerised with CI, live demos run in production, and at <b>Arohan</b> I managed domain, cPanel and deployment infrastructure for a React / Node.js / Python platform on Docker and AWS.</p>
+      </article>
+      <article class="skill-block">
+        <span class="tag">06</span>
+        <h4>Embedded / IoT</h4>
+        <p class="tools">ESP32 · ESP-NOW · Sensors · Wearable &amp; Fixed Nodes</p>
+        <p>Hardware that talks to ML. <b>Smart Alert</b> fixed nodes sense the room — MQ gas, DHT11 temperature/humidity and IR — and alert an ESP-NOW wearable with OLED, LED and haptics, escalating to a GPS SOS after 20 seconds unacknowledged. <b>1st Place, DSATM</b>; IEEE ICOIICS 2026 paper.</p>
+      </article>
+    </div>
+  </section>
 
   <section class="resume-sec" id="experience">
     <h3>Experience</h3>
