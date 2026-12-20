@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PRACHETH — Applied AI, Built to Be Used</title>
+<title>PRACHETH SINGH — Applied AI, Built to Be Used</title>
 <meta name="description" content="Pracheth Singh — Applied AI engineer, Bengaluru. Six worlds: Smart Alert, Setu, Agent, Systems, Research, Bengaluru.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="Pracheth Singh — Applied AI, Built to Be Used">
@@ -142,14 +142,16 @@ button{font-family:inherit;background:none;border:none;color:inherit;cursor:poin
   background:radial-gradient(90% 80% at 70% 34%,transparent 30%,rgba(4,7,20,.55) 78%,rgba(3,5,16,.92) 100%),
              linear-gradient(0deg,rgba(3,5,16,.88),transparent 46%),linear-gradient(90deg,rgba(4,7,20,.6),transparent 55%)}
 .hero-micro{position:absolute;top:30px;right:4vw;font-size:9px;letter-spacing:.34em;text-transform:uppercase;color:var(--ink-dim);z-index:2}
-.hero-word{position:absolute;left:50%;bottom:21%;transform:translateX(-50%);z-index:2;text-align:center;width:96vw}
-.hero-word h1{font-family:var(--serif);font-weight:500;text-transform:uppercase;color:#fff;
-  font-size:clamp(52px,11.5vw,168px);line-height:1;letter-spacing:.06em;display:flex;justify-content:center}
-.hero-word h1 span{display:inline-block;opacity:0;transform:translateY(60px) rotate(3deg);animation:rise 1s cubic-bezier(.2,.7,.2,1) forwards}
+.hero-word{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);z-index:2;text-align:center;width:96vw}
+.hero-word h1{font-family:var(--serif);font-weight:500;text-transform:uppercase;color:#fff;line-height:1}
+.hero-word .name-line{display:flex;justify-content:center}
+.hero-word .name-first{font-size:clamp(48px,11vw,160px);letter-spacing:.06em}
+.hero-word .name-last{font-size:clamp(30px,5.6vw,82px);letter-spacing:.52em;margin:.14em 0 0 .52em;color:#eec27a}
+.hero-word .name-line>span{display:inline-block;opacity:0;transform:translateY(60px) rotate(3deg);animation:rise 1s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes rise{to{opacity:1;transform:none}}
 .hero-tag{font-family:var(--serif);font-style:italic;font-size:clamp(15px,1.6vw,21px);color:rgba(245,241,234,.85);
-  margin:18px 0 0 34%;text-align:left;opacity:0;animation:fadeUp 1s ease 1.15s forwards}
-.hero-cta{margin-top:34px;opacity:0;animation:fadeUp 1s ease 1.45s forwards}
+  margin:18px 0 0 34%;text-align:left;opacity:0;animation:fadeUp 1s ease 1.6s forwards}
+.hero-cta{margin-top:34px;opacity:0;animation:fadeUp 1s ease 1.9s forwards}
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .hero .sound{bottom:40px;z-index:2}
 
@@ -221,14 +223,15 @@ footer small{display:block;margin-top:44px;color:var(--ink-faint);font-size:11px
   .selector button{width:40px;height:28px;flex:none}
   .arrow-next{right:5vw;bottom:96px;width:48px;height:48px}
   .counter{top:74px;right:5vw}
-  .hero-word{bottom:17%}.hero-tag{margin-left:0;text-align:center}
+  .hero-word{bottom:11%}.hero-tag{margin-left:0;text-align:center}
+  .brand{font-size:11px;letter-spacing:.28em}
   .hero .himg{background-position:36% 12%}
   .work-row{grid-template-columns:1fr;gap:6px}
   .proof-grid{grid-template-columns:1fr;gap:40px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .hero-word h1 span,.hero-tag,.hero-cta{opacity:1;transform:none}
+  .hero-word .name-line>span,.hero-tag,.hero-cta{opacity:1;transform:none}
   .world .copy>*,.world .ghost{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
@@ -402,7 +405,7 @@ body.lightbox-open{overflow:hidden}
   <!-- fixed chrome -->
   <div class="chrome">
     <header class="nav">
-      <a class="brand" href="#" id="brand-home">Pracheth</a>
+      <a class="brand" href="#" id="brand-home">Pracheth Singh</a>
       <nav class="nav-links" aria-label="Sections">
         <a href="#work">Work</a><a href="#research">Research</a><a href="#events">Events</a><a href="#contact">Contact</a>
       </nav>
@@ -433,7 +436,7 @@ body.lightbox-open{overflow:hidden}
     <div class="himg"></div>
     <div class="hero-micro">Bengaluru · 2027</div>
     <div class="hero-word">
-      <h1 aria-label="Pracheth"><span style="animation-delay:.05s">P</span><span style="animation-delay:.14s">R</span><span style="animation-delay:.23s">A</span><span style="animation-delay:.32s">C</span><span style="animation-delay:.41s">H</span><span style="animation-delay:.50s">E</span><span style="animation-delay:.59s">T</span><span style="animation-delay:.68s">H</span></h1>
+      <h1 aria-label="Pracheth Singh"><span class="name-line name-first" aria-hidden="true"><span style="animation-delay:.05s">P</span><span style="animation-delay:.14s">R</span><span style="animation-delay:.23s">A</span><span style="animation-delay:.32s">C</span><span style="animation-delay:.41s">H</span><span style="animation-delay:.50s">E</span><span style="animation-delay:.59s">T</span><span style="animation-delay:.68s">H</span></span><span class="name-line name-last" aria-hidden="true"><span style="animation-delay:.82s">S</span><span style="animation-delay:.91s">I</span><span style="animation-delay:1s">N</span><span style="animation-delay:1.09s">G</span><span style="animation-delay:1.18s">H</span></span></h1>
       <p class="hero-tag">Applied AI, built to be used.</p>
       <div class="hero-cta"><button class="pill" id="enter-btn">Enter the Portfolio</button></div>
     </div>
