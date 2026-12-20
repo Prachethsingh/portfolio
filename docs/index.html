@@ -71,6 +71,14 @@
   .gallery img{width:100%;height:190px;object-fit:cover;object-position:center 25%;display:block}
   @media(max-width:480px){.gallery img{height:auto}}
   .gallery figcaption{font-size:10px;letter-spacing:.1em;font-weight:700;color:#6f6a5e;padding:10px 12px;line-height:1.6}
+  .events{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:700px){.events{grid-template-columns:1fr}}
+  .event-media{border:1.5px solid #23201a;border-radius:10px;overflow:hidden;margin-bottom:16px}
+  .event-media img{width:100%;height:260px;object-fit:cover;object-position:center 30%;display:block}
+  .event-tile{height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#f6e3d8 0%,#e7eddc 55%,#faf3e7 100%);color:#23201a;text-align:center;padding:20px}
+  .event-tile .cloud{font-size:44px;line-height:1;color:#c06b4a}
+  .event-tile b{font-family:Georgia,serif;font-size:26px}
+  .event-tile span{font-size:10px;letter-spacing:.16em;font-weight:800;color:#6f6a5e}
   .cols{display:grid;grid-template-columns:1fr 1fr;gap:44px}
   @media(max-width:760px){.cols{grid-template-columns:1fr;gap:8px}}
   .entry{border-top:1.5px solid #23201a;padding:18px 0}
@@ -138,13 +146,93 @@
   @media(prefers-reduced-motion:reduce){
     .silk i,.scene:not(:has(.stage3d))::before,.scene:not(:has(.stage3d))::after{animation:none}
   }
+
+  /* ===== 21st.dev premium interaction layer ===== */
+  #preloader{position:fixed;inset:0;z-index:200;background:#0e0c09;color:#f5eedd;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:transform .85s cubic-bezier(.76,0,.24,1)}
+  #preloader.done{transform:translateY(-101%)}
+  #preloader .pl-name{font-family:Georgia,serif;font-size:clamp(26px,6vw,54px);letter-spacing:.22em;text-transform:uppercase;text-align:center;padding:0 16px}
+  #preloader .pl-name span{display:inline-block;opacity:0;transform:translateY(24px) rotateX(-70deg);animation:plIn .7s cubic-bezier(.2,.7,.2,1) forwards}
+  #preloader .pl-name span:nth-child(2){animation-delay:.05s}#preloader .pl-name span:nth-child(3){animation-delay:.1s}
+  #preloader .pl-name span:nth-child(4){animation-delay:.15s}#preloader .pl-name span:nth-child(5){animation-delay:.2s}
+  #preloader .pl-name span:nth-child(6){animation-delay:.25s}#preloader .pl-name span:nth-child(7){animation-delay:.3s}
+  #preloader .pl-name span:nth-child(8){animation-delay:.35s}#preloader .pl-name span:nth-child(9){animation-delay:.4s}
+  #preloader .pl-name span:nth-child(10){animation-delay:.45s}#preloader .pl-name span:nth-child(11){animation-delay:.5s}
+  #preloader .pl-name span:nth-child(12){animation-delay:.55s}#preloader .pl-name span:nth-child(13){animation-delay:.6s}
+  #preloader .pl-name em{color:#e8a583;font-style:normal}
+  @keyframes plIn{to{opacity:1;transform:none}}
+  #preloader .pl-bar{width:min(280px,64vw);height:2px;background:rgba(245,238,221,.2);border-radius:2px;overflow:hidden}
+  #preloader .pl-fill{height:100%;width:0;background:#c06b4a}
+  #preloader .pl-pct{font-family:system-ui,sans-serif;font-size:12px;letter-spacing:.35em;color:#cfc3a8}
+  /* Spotlight + tilt cards */
+  .cards,.events{perspective:1000px}
+  .card{position:relative;overflow:hidden;--mx:50%;--my:50%;transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease;will-change:transform}
+  .card::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .35s;
+    background:radial-gradient(340px circle at var(--mx) var(--my),rgba(232,165,131,.34),rgba(192,107,74,.12) 42%,transparent 68%)}
+  .card:hover::before{opacity:1}
+  .card:hover{border-color:#c06b4a;box-shadow:6px 6px 0 #f6e3d8}
+  .card>*{position:relative;z-index:1}
+  .card.tilting{transition:box-shadow .35s ease,border-color .35s ease}
+  /* Animated counters */
+  .counters{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin:6px 0 38px}
+  @media(max-width:900px){.counters{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:560px){.counters{grid-template-columns:repeat(2,1fr)}}
+  .count{background:#23201a;color:#f5eedd;border:1.5px solid #23201a;border-radius:14px;padding:20px 16px;box-shadow:4px 4px 0 #e7eddc;text-align:center}
+  .count b{font-family:Georgia,serif;font-size:clamp(26px,3.4vw,38px);font-weight:500;display:block;line-height:1.05;color:#e8a583}
+  .count span{font-size:10px;font-weight:800;letter-spacing:.18em;color:#cfc3a8;display:block;margin-top:7px;line-height:1.6}
+  /* Skills marquee */
+  .marquee{overflow:hidden;margin:64px 0 0;padding:16px 0;border-top:1.5px solid #23201a;border-bottom:1.5px solid #23201a;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .marquee-track{display:flex;gap:0;width:max-content;animation:marq 30s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  .marquee-track span{font-family:Georgia,serif;font-size:clamp(20px,3vw,30px);white-space:nowrap;padding-right:18px;color:#23201a}
+  .marquee-track span i{font-style:normal;color:#c06b4a;padding-right:18px}
+  @keyframes marq{to{transform:translateX(-50%)}}
+  /* Floating dock nav */
+  #dock{position:fixed;left:50%;bottom:18px;transform:translate(-50%,90px);z-index:80;display:flex;gap:2px;
+    background:rgba(35,32,26,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border:1px solid rgba(245,238,221,.28);border-radius:999px;padding:6px;box-shadow:0 14px 40px rgba(20,14,8,.35);
+    transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .4s;opacity:0;font-family:system-ui,sans-serif}
+  #dock.show{transform:translate(-50%,0);opacity:1}
+  #dock a{color:#e9dfc9;text-decoration:none;font-size:12.5px;font-weight:700;letter-spacing:.04em;padding:9px 16px;border-radius:999px;transition:background .25s,color .25s;white-space:nowrap}
+  #dock a:hover{background:rgba(245,238,221,.16)}
+  #dock a.active{background:#f5eedd;color:#23201a}
+  @media(max-width:560px){#dock{bottom:12px;max-width:96vw;overflow-x:auto}#dock a{padding:8px 12px;font-size:12px}}
+  /* Cursor glow over proof sections */
+  #cursor-glow{position:fixed;top:0;left:0;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:1;
+    background:radial-gradient(circle,rgba(192,107,74,.16) 0%,rgba(232,165,131,.08) 42%,transparent 68%);
+    transform:translate(-50%,-50%);opacity:0;transition:opacity .4s;mix-blend-mode:multiply}
+  .proof{position:relative}
+  .proof .wrap,.proof footer{position:relative;z-index:2}
+  /* Scroll reveals (classes added by JS only) */
+  .rv{opacity:0;transform:translateY(28px)}
+  .rv.in{opacity:1;transform:none;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+  .cta{will-change:transform}
+  @media(prefers-reduced-motion:reduce){
+    #preloader{display:none}
+    .marquee-track{animation:none}
+    .card{transition:none}
+    #dock{transition:none}
+  }
 </style>
+<noscript><style>#preloader{display:none}</style></noscript>
 </head>
 <body>
+<div id="preloader" aria-hidden="true">
+  <div class="pl-name"><span>P</span><span>R</span><span>A</span><span>C</span><span>H</span><span>E</span><span>T</span><span>H</span><span>&nbsp;</span><span>S</span><span>I</span><span>N</span><span>G</span><span>H</span><span><em>.</em></span></div>
+  <div class="pl-bar"><div class="pl-fill" id="pl-fill"></div></div>
+  <div class="pl-pct"><span id="pl-pct">0</span>%</div>
+</div>
 <div id="progress"></div>
 <a id="brand" href="#top">Pracheth Singh</a>
 <a id="hire" href="mailto:prachethsingh@gmail.com">AVAILABLE JAN–JUN 2027</a>
 <div id="counter">01 / 04</div>
+<nav id="dock" aria-label="Sections">
+  <a href="#work" data-sec="work">Work</a>
+  <a href="#events" data-sec="events">Events</a>
+  <a href="#research" data-sec="research">Research</a>
+  <a href="resume.html">Résumé</a>
+  <a href="#contact" data-sec="contact">Contact</a>
+</nav>
 <main id="top">
 <section class="scene w-hero" aria-label="Introduction">
   <div class="bg" style="background-image:url('assets/ai-scenes/hero.webp')"></div><div class="shade"></div>
@@ -197,6 +285,13 @@
     <div class="eyebrow">SELECTED WORK</div>
     <h2>Proof, <em>not promises.</em></h2>
     <p class="lede">Real systems with live demos you can click — accessible AI, agent platforms, and full-stack software shipped end to end. Work still in development is labelled as such.</p>
+    <div class="counters" aria-label="Highlights">
+      <div class="count"><b data-count="98.80" data-dec="2" data-suffix="%">98.80%</b><span>MODEL ACCURACY</span></div>
+      <div class="count"><b data-count="1" data-suffix="st">1st</b><span>PLACE — DSATM EXHIBITION</span></div>
+      <div class="count"><b data-count="12">12</b><span>PROJECTS BUILT</span></div>
+      <div class="count"><b data-count="7">7</b><span>LIVE DEMOS</span></div>
+      <div class="count"><b data-count="30" data-suffix="-part">30-part</b><span>YEAR 3000 SERIES</span></div>
+    </div>
     <div class="cards">
       <article class="card"><div class="k">ACCESSIBLE AI · 1ST PLACE</div><h3>AI Smart Alert System for Deaf People</h3><p>ESP32 node with dual microphones classifies alarms, doorbells and sirens at 98.80% accuracy and alerts a wearable over ESP-NOW — OLED, LED and haptics, with GPS SOS escalation after 20 seconds unacknowledged. 1st Place, DSATM Project Exhibition 2026; paper presented at ICOIICS 2026 (IEEE).</p><div class="tags"><i>Audio ML</i><i>ESP32</i><i>ESP-NOW</i><i>IoT</i></div><div class="links"><a href="#gallery">Photo gallery ↓</a><a href="https://github.com/Prachethsingh" target="_blank" rel="noopener">GitHub ↗</a></div></article>
       <article class="card"><div class="k">SPEECH BRIDGE · LIVE</div><h3>Setu — Voice Bridge for Deaf Users</h3><p>Live captions one way, spoken replies the other — two-way conversation in Indian languages. Built solo: FastAPI REST + WebSocket backend, Prisma speech-to-text, Timbre text-to-speech, deployed on Vercel.</p><div class="tags"><i>FastAPI</i><i>STT / TTS</i><i>WebSocket</i></div><div class="links"><a href="https://setu-voice-bridge.vercel.app" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/Prachethsingh" target="_blank" rel="noopener">GitHub ↗</a></div></article>
@@ -227,7 +322,7 @@
       <figure><img src="assets/smart-alert/sos-escalation.webp" alt="SOS escalation message with GPS location" loading="lazy"><figcaption>SOS ESCALATION — NO ACK IN 20S, GPS SENT</figcaption></figure>
     </div>
   </section>
-  <section class="wrap">
+  <section class="wrap" id="research">
     <div class="cols">
       <div>
         <div class="eyebrow">EXPERIENCE</div>
@@ -254,6 +349,28 @@
       <div class="skill"><h3>FRONTEND &amp; HARDWARE</h3><div class="tags"><i>React</i><i>TypeScript</i><i>ESP32</i><i>ESP-NOW</i><i>IoT Sensors</i></div></div>
     </div>
   </section>
+  <div class="marquee" aria-hidden="true"><div class="marquee-track"><div style="display:flex"><span>Python<i>✦</i></span><span>FastAPI<i>✦</i></span><span>RAG<i>✦</i></span><span>Agentic AI<i>✦</i></span><span>TensorFlow<i>✦</i></span><span>React<i>✦</i></span><span>TypeScript<i>✦</i></span><span>PostgreSQL<i>✦</i></span><span>Qdrant<i>✦</i></span><span>Docker<i>✦</i></span><span>AWS<i>✦</i></span><span>ESP32<i>✦</i></span><span>Redis<i>✦</i></span><span>MongoDB<i>✦</i></span><span>Computer Vision<i>✦</i></span><span>Hugging Face LLMs<i>✦</i></span></div><div style="display:flex"><span>Python<i>✦</i></span><span>FastAPI<i>✦</i></span><span>RAG<i>✦</i></span><span>Agentic AI<i>✦</i></span><span>TensorFlow<i>✦</i></span><span>React<i>✦</i></span><span>TypeScript<i>✦</i></span><span>PostgreSQL<i>✦</i></span><span>Qdrant<i>✦</i></span><span>Docker<i>✦</i></span><span>AWS<i>✦</i></span><span>ESP32<i>✦</i></span><span>Redis<i>✦</i></span><span>MongoDB<i>✦</i></span><span>Computer Vision<i>✦</i></span><span>Hugging Face LLMs<i>✦</i></span></div></div></div>
+  <section class="wrap" id="events">
+    <div class="eyebrow">EVENTS / MOMENTS</div>
+    <h2>Out in the <em>community.</em></h2>
+    <p class="lede">Conferences and summits where I learn what's next — and meet the people building it.</p>
+    <div class="events">
+      <article class="card">
+        <div class="event-media"><img src="assets/events/wearedevelopers-bob.webp" alt="Pracheth with the IBM Bob mascot at WeAreDevelopers Conference India" loading="lazy"></div>
+        <div class="k">CONFERENCE · 25 NOV 2026 · BIEC BENGALURU</div>
+        <h3>WeAreDevelopers Conference India</h3>
+        <p>Day 1 at BIEC, Bengaluru — sessions on MCP, LLM evaluation and AI agents. Pictured with IBM's Bob mascot between talks.</p>
+        <div class="tags"><i>MCP</i><i>LLM Evaluation</i><i>AI Agents</i></div>
+      </article>
+      <article class="card">
+        <div class="event-media"><div class="event-tile" aria-hidden="true"><div class="cloud">☁</div><b>AWS Summit</b><span>BENGALURU</span></div></div>
+        <div class="k">SUMMIT · BENGALURU</div>
+        <h3>AWS Summit</h3>
+        <p>Cloud and AI sessions at AWS Summit, Bengaluru — how production systems are built and scaled on AWS.</p>
+        <div class="tags"><i>AWS</i><i>Cloud</i><i>AI</i></div>
+      </article>
+    </div>
+  </section>
   <section class="wrap">
     <div class="eyebrow">ALSO CREATING</div>
     <h2>On <em>YouTube.</em></h2>
@@ -262,7 +379,7 @@
       <article class="card wide"><div class="k">YOUTUBE · @FT.KARUNADU</div><h3>ft.karunadu — YEAR 3000</h3><p>Kannada GTA roleplay, vlogs and edits. YEAR 3000 is a 30-part episodic story series, complete and in order on the playlist.</p><div class="tags"><i>YouTube</i><i>Kannada</i><i>GTA Roleplay</i><i>30-Part Series</i></div><div class="links"><a href="https://www.youtube.com/playlist?list=PLQHoppNnZiC8" target="_blank" rel="noopener">Watch YEAR 3000 ↗</a></div></article>
     </div>
   </section>
-  <footer>
+  <footer id="contact">
     <div class="foot">
       <h2>Have something<br><em>worth building?</em></h2>
       <p>I'm looking for a 6-month internship, January–June 2027, in AI/ML, backend or software engineering — and I'm happy to walk through any demo above live.</p>
@@ -585,6 +702,168 @@
     }, { passive: true });
     document.addEventListener('mouseleave', function () {
       stages.forEach(function (s) { s.rotY(0); s.rotX(0); s.shiftX(0); });
+    });
+  }
+})();
+</script>
+
+<script>
+/* ===== 21st.dev premium interaction layer (vanilla, GSAP-independent) ===== */
+(function () {
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* 1. Preloader: % tied to load, min 900ms, hard max 2.5s, curtain lift */
+  var pre = document.getElementById('preloader');
+  if (pre) {
+    if (reduced) { pre.remove(); }
+    else {
+      var fill = document.getElementById('pl-fill'), pct = document.getElementById('pl-pct');
+      var t0 = performance.now(), loaded = document.readyState === 'complete', done = false;
+      window.addEventListener('load', function () { loaded = true; });
+      function finish() {
+        if (done) return; done = true;
+        fill.style.width = '100%'; pct.textContent = '100';
+        pre.classList.add('done');
+        setTimeout(function () { pre.remove(); }, 950);
+      }
+      var iv = setInterval(function () {
+        var el = performance.now() - t0;
+        var target = loaded ? 100 : Math.min(90, (el / 1600) * 90);
+        var val = Math.min(100, Math.round(target));
+        fill.style.width = val + '%'; pct.textContent = val;
+        if ((loaded && el >= 900) || el >= 2500) { clearInterval(iv); finish(); }
+      }, 50);
+      setTimeout(finish, 2600); /* hard failsafe: never trap the user */
+    }
+  }
+
+  /* 2. Spotlight + tilt cards (desktop fine pointer) */
+  if (fine && !reduced) {
+    document.querySelectorAll('.card').forEach(function (card) {
+      var raf = null;
+      card.addEventListener('mousemove', function (e) {
+        if (raf) return;
+        raf = requestAnimationFrame(function () {
+          raf = null;
+          var r = card.getBoundingClientRect();
+          var x = e.clientX - r.left, y = e.clientY - r.top;
+          card.style.setProperty('--mx', x + 'px');
+          card.style.setProperty('--my', y + 'px');
+          var rx = ((y / r.height) - 0.5) * -12;  /* max 6deg */
+          var ry = ((x / r.width) - 0.5) * 12;
+          card.classList.add('tilting');
+          card.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-3px)';
+        });
+      }, { passive: true });
+      card.addEventListener('mouseleave', function () {
+        card.classList.remove('tilting');
+        card.style.transform = '';
+      });
+    });
+  }
+
+  /* 3. Animated counters, once, on scroll into view */
+  var counters = document.querySelectorAll('[data-count]');
+  function runCount(el) {
+    var end = parseFloat(el.getAttribute('data-count'));
+    var dec = parseInt(el.getAttribute('data-dec') || '0', 10);
+    var suffix = el.getAttribute('data-suffix') || '';
+    if (reduced) { el.textContent = end.toFixed(dec) + suffix; return; }
+    var start = null, dur = 1500;
+    (function step(now) {
+      if (!start) start = now;
+      var t = Math.min(1, (now - start) / dur);
+      var eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = (end * eased).toFixed(dec) + suffix;
+      if (t < 1) requestAnimationFrame(step);
+    })(performance.now());
+  }
+  if ('IntersectionObserver' in window && counters.length) {
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { runCount(e.target); cio.unobserve(e.target); }
+      });
+    }, { threshold: 0.4 });
+    counters.forEach(function (c) { cio.observe(c); });
+  }
+
+  /* 5. Floating dock: appears after hero, hides over footer, active highlight */
+  var dock = document.getElementById('dock');
+  var contact = document.getElementById('contact');
+  var contactVisible = false;
+  function dockState() {
+    var past = window.scrollY > window.innerHeight * 0.65;
+    dock.classList.toggle('show', past && !contactVisible);
+  }
+  var dockTick = false;
+  window.addEventListener('scroll', function () {
+    if (!dockTick) { dockTick = true; requestAnimationFrame(function () { dockState(); dockTick = false; }); }
+  }, { passive: true });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      contactVisible = entries[0].isIntersecting; dockState();
+    }, { threshold: 0.12 }).observe(contact);
+    var links = dock.querySelectorAll('a[data-sec]');
+    var sio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('data-sec') === e.target.id); });
+        }
+      });
+    }, { rootMargin: '-38% 0px -52% 0px' });
+    ['work', 'events', 'research', 'contact'].forEach(function (id) {
+      var el = document.getElementById(id); if (el) sio.observe(el);
+    });
+  }
+  dockState();
+
+  /* 6. Magnetic CTAs + cursor glow over proof sections (desktop) */
+  if (fine && !reduced) {
+    document.querySelectorAll('.cta').forEach(function (btn) {
+      btn.addEventListener('mousemove', function (e) {
+        var r = btn.getBoundingClientRect();
+        var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+        btn.style.transition = 'transform .18s ease-out';
+        btn.style.transform = 'translate(' + (dx * 0.32) + 'px,' + (dy * 0.42) + 'px)';
+      }, { passive: true });
+      btn.addEventListener('mouseleave', function () {
+        btn.style.transition = 'transform .45s cubic-bezier(.2,.9,.3,1.4)';
+        btn.style.transform = '';
+      });
+    });
+    var glow = document.createElement('div');
+    glow.id = 'cursor-glow'; glow.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(glow);
+    var proof = document.getElementById('proof');
+    var gx = -600, gy = -600, tx = -600, ty = -600, glowOn = false;
+    window.addEventListener('mousemove', function (e) {
+      tx = e.clientX; ty = e.clientY;
+      var r = proof.getBoundingClientRect();
+      glowOn = e.clientY >= r.top && e.clientY <= r.bottom;
+      glow.style.opacity = glowOn ? '1' : '0';
+    }, { passive: true });
+    (function glowLoop() {
+      gx += (tx - gx) * 0.09; gy += (ty - gy) * 0.09;
+      glow.style.left = gx + 'px'; glow.style.top = gy + 'px';
+      requestAnimationFrame(glowLoop);
+    })();
+  }
+
+  /* 7. Scroll reveals for proof sections (JS-added classes only) */
+  if (!reduced && 'IntersectionObserver' in window) {
+    var targets = document.querySelectorAll(
+      '.proof .eyebrow, .proof .wrap > h2, .proof .lede, .proof .card, .proof .gallery figure, .proof .entry, .proof .skill, .proof .count');
+    var rio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
+    targets.forEach(function (el) {
+      var sibs = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+      el.style.transitionDelay = Math.min(sibs, 6) * 70 + 'ms';
+      el.classList.add('rv');
+      rio.observe(el);
     });
   }
 })();
