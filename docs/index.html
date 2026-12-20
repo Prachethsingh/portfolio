@@ -89,6 +89,55 @@
   .foot p{font-family:system-ui,sans-serif;color:#cfc3a8;line-height:1.65;max-width:560px;margin-bottom:28px}
   .foot .cta-row{margin-top:0}
   .foot .fine{margin-top:48px;padding-top:20px;border-top:1px solid rgba(245,238,221,.25);font-family:system-ui,sans-serif;font-size:12px;color:#b8ae99;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  /* ===== LENSVERSE living background: colour worlds, silk, crystals ===== */
+  body{--accent:#e8a583;--w1:#f0a24a;--w2:#8a4b1d;transition:--accent 1s}
+  body[data-world="1"]{--accent:#5fe3c0;--w1:#1fd6a4;--w2:#0b5f56}
+  body[data-world="2"]{--accent:#b79cff;--w1:#8b6cff;--w2:#2b3a9e}
+  body[data-world="3"]{--accent:#ffb37a;--w1:#ff8a4c;--w2:#0e7d86}
+  /* Per-scene colour world (also the no-CDN / reduced-motion background) */
+  .scene.w-hero{--s1:#f0a24a;--s2:#8a4b1d;background:radial-gradient(120% 90% at 78% 8%,#5a3410 0%,#241407 52%,#0e0c09 100%)}
+  .scene.w-lab{--s1:#1fd6a4;--s2:#0b5f56;background:radial-gradient(120% 90% at 78% 8%,#07382f 0%,#041a17 52%,#060d0b 100%)}
+  .scene.w-agent{--s1:#8b6cff;--s2:#2b3a9e;background:radial-gradient(120% 90% at 78% 8%,#241457 0%,#0d0a2e 52%,#080714 100%)}
+  .scene.w-roof{--s1:#ff8a4c;--s2:#0e7d86;background:radial-gradient(120% 90% at 78% 8%,#5c2a10 0%,#12333a 58%,#0a1014 100%)}
+  /* Colour-world wash over the photo, vignette keeps face/text clear */
+  .scene .shade{background:
+    radial-gradient(90% 70% at 50% 42%,transparent 55%,rgba(0,0,0,.42) 100%),
+    linear-gradient(115deg,color-mix(in srgb,var(--s1) 26%,transparent) 0%,transparent 46%,color-mix(in srgb,var(--s2) 30%,transparent) 100%),
+    linear-gradient(to top,rgba(10,8,5,.9) 0%,rgba(10,8,5,.26) 48%,rgba(10,8,5,.36) 100%)}
+  /* Flowing silk ribbons */
+  .silk{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+  .silk i{position:absolute;display:block;width:130%;height:46%;left:-15%;border-radius:50%;
+    filter:blur(55px);mix-blend-mode:screen;opacity:.42;will-change:transform}
+  .silk i:nth-child(1){top:-14%;background:linear-gradient(100deg,transparent,var(--s1) 42%,transparent 78%);
+    animation:silkA 15s ease-in-out infinite alternate}
+  .silk i:nth-child(2){bottom:-18%;background:linear-gradient(80deg,transparent,var(--s2) 45%,var(--s1) 72%,transparent);
+    opacity:.34;animation:silkB 19s ease-in-out infinite alternate}
+  @keyframes silkA{from{transform:translate(-6%,0) rotate(-7deg) scaleY(1)}to{transform:translate(7%,9vh) rotate(5deg) scaleY(1.35)}}
+  @keyframes silkB{from{transform:translate(6%,0) rotate(6deg) scaleY(1.25)}to{transform:translate(-7%,-8vh) rotate(-5deg) scaleY(.95)}}
+  /* No-JS/GSAP fallback: same silk via pseudo-elements */
+  .scene:not(:has(.stage3d))::before,.scene:not(:has(.stage3d))::after{content:"";position:absolute;left:-15%;width:130%;height:46%;
+    border-radius:50%;filter:blur(55px);mix-blend-mode:screen;pointer-events:none;z-index:1}
+  .scene:not(:has(.stage3d))::before{top:-14%;opacity:.42;background:linear-gradient(100deg,transparent,var(--s1) 42%,transparent 78%);
+    animation:silkA 15s ease-in-out infinite alternate}
+  .scene:not(:has(.stage3d))::after{bottom:-18%;opacity:.34;background:linear-gradient(80deg,transparent,var(--s2) 45%,var(--s1) 72%,transparent);
+    animation:silkB 19s ease-in-out infinite alternate}
+  /* Floating crystals canvas (in front, low alpha, below brand/hire) */
+  #fx{position:fixed;inset:0;z-index:40;pointer-events:none}
+  /* Light flare sweep on world change */
+  .flare{position:absolute;inset:-10% -30%;z-index:2;pointer-events:none;opacity:0;mix-blend-mode:screen;
+    background:linear-gradient(105deg,transparent 42%,color-mix(in srgb,var(--s1) 55%,white) 50%,transparent 58%)}
+  /* Bigger cinematic type, accent morphs with the world */
+  .kicker{color:var(--accent);transition:color 1s}
+  .scene h1{font-size:clamp(56px,10.5vw,124px);letter-spacing:-.015em;text-transform:uppercase}
+  .scene h2{font-size:clamp(42px,7.6vw,88px);letter-spacing:-.01em}
+  .scene h1 em,.scene h2 em{color:var(--accent);transition:color 1s}
+  .sub a{color:var(--accent)}
+  .ch{display:inline-block;will-change:transform}
+  .wd{display:inline-block;white-space:nowrap}
+  @media(prefers-reduced-motion:reduce){
+    .silk i,.scene:not(:has(.stage3d))::before,.scene:not(:has(.stage3d))::after{animation:none}
+  }
 </style>
 </head>
 <body>
@@ -97,7 +146,7 @@
 <a id="hire" href="mailto:prachethsingh@gmail.com">AVAILABLE JAN–JUN 2027</a>
 <div id="counter">01 / 04</div>
 <main id="top">
-<section class="scene" aria-label="Introduction">
+<section class="scene w-hero" aria-label="Introduction">
   <div class="bg" style="background-image:url('assets/ai-scenes/hero.webp')"></div><div class="shade"></div>
   <div class="content">
     <div class="kicker">APPLIED AI &amp; ENGINEERING · BENGALURU</div>
@@ -106,7 +155,7 @@
   </div>
   <div class="scroll-hint">SCROLL ↓</div>
 </section>
-<section class="scene" aria-label="Smart Alert and Setu">
+<section class="scene w-lab" aria-label="Smart Alert and Setu">
   <div class="bg" style="background-image:url('assets/ai-scenes/lab.webp')"></div><div class="shade"></div>
   <div class="content">
     <div class="kicker">01 · FEATURED — 1ST PLACE, DSATM EXHIBITION 2026</div>
@@ -120,7 +169,7 @@
     <div class="cta-row"><a class="cta" href="https://setu-voice-bridge.vercel.app" target="_blank" rel="noopener">Open Setu live ↗</a><a class="cta ghost" href="#work">See the work ↓</a></div>
   </div>
 </section>
-<section class="scene" aria-label="Agent systems">
+<section class="scene w-agent" aria-label="Agent systems">
   <div class="bg" style="background-image:url('assets/ai-scenes/agent.webp')"></div><div class="shade"></div>
   <div class="content">
     <div class="kicker">02 · AGENT SYSTEMS — LIVE</div>
@@ -130,7 +179,7 @@
     <div class="cta-row"><a class="cta" href="https://self-learning-ai-agent-one.vercel.app" target="_blank" rel="noopener">Try the agent ↗</a></div>
   </div>
 </section>
-<section class="scene" aria-label="Open to work">
+<section class="scene w-roof" aria-label="Open to work">
   <div class="bg" style="background-image:url('assets/ai-scenes/rooftop.webp')"></div><div class="shade"></div>
   <div class="content">
     <div class="kicker">03 · OPEN TO WORK</div>
@@ -253,6 +302,119 @@
   }, { passive: true });
   updateProgress();
 
+
+  // ===== LENSVERSE: floating crystals + colour-world tracking =====
+  // Runs without GSAP too; skipped entirely under reduced motion.
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var PALETTES = [
+    [[240,162,74],[255,214,150],[192,107,74]],   // hero amber/gold
+    [[31,214,164],[140,255,220],[14,150,140]],   // lab teal/emerald
+    [[139,108,255],[183,156,255],[90,140,255]],  // agent violet/blue
+    [[255,138,76],[255,199,140],[45,190,200]]    // rooftop orange/teal
+  ];
+  var world = 0, proofVisible = false;
+  function setWorld(i) {
+    world = i;
+    document.body.setAttribute('data-world', String(i));
+  }
+  if ('IntersectionObserver' in window) {
+    var worldIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) setWorld(Array.prototype.indexOf.call(scenes, e.target));
+      });
+    }, { threshold: 0.5 });
+    scenes.forEach(function (sc) { worldIO.observe(sc); });
+    new IntersectionObserver(function (entries) {
+      proofVisible = entries[0].isIntersecting;
+    }, { threshold: 0.02 }).observe(document.getElementById('proof'));
+  }
+  if (!reducedMotion) {
+    var canvas = document.createElement('canvas');
+    canvas.id = 'fx';
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(canvas);
+    var ctx = canvas.getContext('2d');
+    var W = 0, H = 0, parts = [];
+    var smallScreen = window.matchMedia('(max-width: 640px)').matches;
+    var COUNT = smallScreen ? 30 : 60;
+    function resize() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      W = window.innerWidth; H = window.innerHeight;
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function spawn(p, anywhere) {
+      // Bias toward the edges so crystals rarely cross the face/text centre.
+      var edge = Math.random() < 0.62;
+      p.x = edge ? (Math.random() < 0.5 ? Math.random() * W * 0.3 : W * (0.7 + Math.random() * 0.3))
+                 : Math.random() * W;
+      p.y = anywhere ? Math.random() * H : H + 14;
+      p.depth = 0.35 + Math.random() * 0.65;          // parallax depth
+      p.r = (0.8 + Math.random() * 2.6) * p.depth;    // size by depth
+      p.speed = (14 + Math.random() * 30) * p.depth;  // px/sec upward
+      p.sway = Math.random() * Math.PI * 2;
+      p.swayAmp = 6 + Math.random() * 16;
+      p.rot = Math.random() * Math.PI;
+      p.vr = (Math.random() - 0.5) * 0.7;
+      p.ci = Math.floor(Math.random() * 3);
+      p.diamond = Math.random() < 0.3;
+      p.alpha = 0.10 + Math.random() * 0.26;
+      return p;
+    }
+    resize();
+    for (var pi = 0; pi < COUNT; pi++) parts.push(spawn({}, true));
+    window.addEventListener('resize', resize, { passive: true });
+    // Current palette lerps toward the active world's palette (morph).
+    var cur = PALETTES[0].map(function (c) { return c.slice(); });
+    var last = performance.now(), running = true;
+    document.addEventListener('visibilitychange', function () {
+      running = !document.hidden;
+      if (running) { last = performance.now(); requestAnimationFrame(frame); }
+    });
+    function frame(now) {
+      if (!running) return;
+      var dt = Math.min((now - last) / 1000, 0.05); last = now;
+      if (!proofVisible) {
+        var target = PALETTES[world];
+        for (var a = 0; a < 3; a++) for (var b = 0; b < 3; b++)
+          cur[a][b] += (target[a][b] - cur[a][b]) * Math.min(1, dt * 2.2);
+        ctx.clearRect(0, 0, W, H);
+        for (var i = 0; i < parts.length; i++) {
+          var p = parts[i];
+          p.y -= p.speed * dt;
+          p.sway += dt * 0.7;
+          p.rot += p.vr * dt;
+          if (p.y < -16) spawn(p, false);
+          var x = p.x + Math.sin(p.sway) * p.swayAmp;
+          var c = cur[p.ci];
+          var col = 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',';
+          // soft glow
+          var g = ctx.createRadialGradient(x, p.y, 0, x, p.y, p.r * 5);
+          g.addColorStop(0, col + (p.alpha * 0.55) + ')');
+          g.addColorStop(1, col + '0)');
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(x, p.y, p.r * 5, 0, 6.2832); ctx.fill();
+          // crystal core
+          ctx.fillStyle = col + p.alpha + ')';
+          if (p.diamond) {
+            ctx.save(); ctx.translate(x, p.y); ctx.rotate(p.rot);
+            var d = p.r * 1.7;
+            ctx.beginPath();
+            ctx.moveTo(0, -d); ctx.lineTo(d * 0.62, 0); ctx.lineTo(0, d); ctx.lineTo(-d * 0.62, 0);
+            ctx.closePath(); ctx.fill(); ctx.restore();
+          } else {
+            ctx.beginPath(); ctx.arc(x, p.y, p.r, 0, 6.2832); ctx.fill();
+          }
+        }
+      } else {
+        ctx.clearRect(0, 0, W, H);
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
   // Content is fully readable without GSAP; animation only enhances.
   // Reduced motion: no tilt/zoom at all, page stays static and readable.
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -261,7 +423,7 @@
 
   // Mobile gets a gentler tilt so face/text never clip at 390px.
   var small = window.matchMedia('(max-width: 640px)').matches;
-  var TILT_X = small ? 4 : 8;    // deg, entry +TILT_X -> 0 -> exit -TILT_X
+  var TILT_X = small ? 4.5 : 9;    // deg, entry +TILT_X -> 0 -> exit -TILT_X
   var TILT_Y = small ? 1.5 : 3;  // deg, slight side tilt through the scene
   var stages = [];
 
@@ -278,7 +440,16 @@
     scene.insertBefore(stage, bg);
     stage.appendChild(bg);
     stage.appendChild(shade);
+    // Silk ribbons float between photo and text; flare sweeps on entry.
+    var silk = document.createElement('div');
+    silk.className = 'silk'; silk.setAttribute('aria-hidden', 'true');
+    silk.innerHTML = '<i></i><i></i>';
+    stage.appendChild(silk);
+    var flare = document.createElement('div');
+    flare.className = 'flare'; flare.setAttribute('aria-hidden', 'true');
+    stage.appendChild(flare);
     stage.appendChild(content);
+    scene._flare = flare;
     stages.push({ scene: scene, stage: stage, content: content });
     // Extra horizontal bleed so tilted edges never show gaps.
     bg.style.left = '-6%';
@@ -289,11 +460,16 @@
       defaults: { ease: 'none' },
       scrollTrigger: { trigger: scene, start: 'top bottom', end: 'bottom top', scrub: true }
     });
+    // World-change reveal: photo un-clips + de-blurs into the new world,
+    // then clips away on exit, combined with the 3D tilt.
     tl.fromTo(bg,
-        { rotationX: TILT_X, rotationY: -TILT_Y, scale: 1.15, yPercent: -4, z: -80, transformOrigin: '50% 45%' },
-        { rotationX: 0, rotationY: 0, scale: 1.0, yPercent: 0, z: -80, duration: 1 })
+        { rotationX: TILT_X, rotationY: -TILT_Y, scale: 1.18, yPercent: -4, z: -80, transformOrigin: '50% 45%',
+          clipPath: 'inset(13% 7% 13% 7% round 28px)', filter: 'brightness(.62) saturate(1.25) blur(7px)' },
+        { rotationX: 0, rotationY: 0, scale: 1.0, yPercent: 0, z: -80, duration: 1,
+          clipPath: 'inset(0% 0% 0% 0% round 0px)', filter: 'brightness(.74) saturate(1.05) blur(0px)' })
       .to(bg,
-        { rotationX: -TILT_X, rotationY: TILT_Y, scale: 1.06, yPercent: 4, z: -80, duration: 1 }, 1)
+        { rotationX: -TILT_X, rotationY: TILT_Y, scale: 1.07, yPercent: 4, z: -80, duration: 1,
+          clipPath: 'inset(9% 5% 9% 5% round 28px)', filter: 'brightness(.66) saturate(1.18) blur(4px)' }, 1)
       // Text rides at a different depth/rate than the image (parallax).
       .fromTo(content,
         { z: -140, y: 90, rotationX: TILT_X * 0.6, transformOrigin: '50% 100%' },
@@ -304,10 +480,56 @@
       .fromTo(shade, { opacity: 0.72 }, { opacity: 1, duration: 1 }, 0)
       .to(shade, { opacity: 0.78, duration: 1 }, 1);
 
-    gsap.fromTo(content.children, { y: 60, opacity: 0 }, {
+    // Cinematic title: split into letters, staggered 3D rise on entry.
+    var title = content.querySelector('h1, h2');
+    var chars = [];
+    if (title) {
+      (function split(node) {
+        Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+          if (n.nodeType === 3) {
+            var frag = document.createDocumentFragment();
+            n.textContent.split(/(\s+)/).forEach(function (word) {
+              if (!word) return;
+              if (/^\s+$/.test(word)) { frag.appendChild(document.createTextNode(' ')); return; }
+              var wd = document.createElement('span');
+              wd.className = 'wd';
+              word.split('').forEach(function (ch) {
+                var sp = document.createElement('span');
+                sp.className = 'ch'; sp.textContent = ch;
+                wd.appendChild(sp); chars.push(sp);
+              });
+              frag.appendChild(wd);
+            });
+            node.replaceChild(frag, n);
+          } else if (n.nodeType === 1 && n.tagName !== 'BR') { split(n); }
+        });
+      })(title);
+    }
+    var rest = Array.prototype.filter.call(content.children, function (el) { return el !== title; });
+    gsap.fromTo(rest, { y: 60, opacity: 0 }, {
       y: 0, opacity: 1, duration: 1, stagger: 0.12, ease: 'power3.out',
       scrollTrigger: { trigger: scene, start: 'top 55%' }
     });
+    if (chars.length) {
+      gsap.fromTo(chars,
+        { yPercent: 90, rotationX: -72, opacity: 0, transformOrigin: '50% 100%' },
+        { yPercent: 0, rotationX: 0, opacity: 1, duration: 0.85, stagger: 0.028, ease: 'power3.out',
+          scrollTrigger: { trigger: scene, start: 'top 58%' } });
+    }
+    // Light flare sweeps across when a new world takes over.
+    ScrollTrigger.create({
+      trigger: scene, start: 'top 45%', end: 'bottom 55%',
+      onEnter: function () { sweep(scene); },
+      onEnterBack: function () { sweep(scene); }
+    });
+    function sweep(sc) {
+      if (!sc._flare) return;
+      gsap.fromTo(sc._flare, { xPercent: -55, opacity: 0 },
+        { xPercent: 55, opacity: 0.5, duration: 0.55, ease: 'power2.in',
+          onComplete: function () {
+            gsap.to(sc._flare, { opacity: 0, duration: 0.45, ease: 'power2.out' });
+          } });
+    }
     ScrollTrigger.create({
       trigger: scene, start: 'top center', end: 'bottom center',
       onToggle: function (self) {
