@@ -17,7 +17,12 @@
   #brand{position:fixed;top:20px;left:26px;z-index:60;font-size:20px;font-style:italic;color:#f5eedd;mix-blend-mode:difference;text-decoration:none}
   #hire{position:fixed;top:16px;right:20px;z-index:60;font-family:system-ui,sans-serif;font-size:12px;font-weight:700;letter-spacing:.08em;color:#0e0c09;background:#f5eedd;border:1.5px solid #0e0c09;border-radius:999px;padding:9px 18px;text-decoration:none;white-space:nowrap}
   @media(max-width:480px){#hire{font-size:10px;padding:8px 12px;right:12px}#brand{left:16px;font-size:17px}}
-  .scene{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;display:flex;align-items:flex-end}
+  .scene{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;display:flex;align-items:flex-end;perspective:1200px;perspective-origin:50% 45%}
+  /* .stage3d is added by JS only when GSAP loads and motion is allowed;
+     without it the scene renders flat and fully readable (fallback). */
+  .stage3d{position:absolute;inset:0;display:flex;align-items:flex-end;transform-style:preserve-3d;will-change:transform}
+  .stage3d .bg,.stage3d .shade,.stage3d .content{backface-visibility:hidden}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scroll-hint{animation:none}}
   .scene .bg{position:absolute;inset:-12% 0;background-size:cover;background-position:center 30%;will-change:transform;filter:brightness(.74) saturate(1.05)}
   .scene .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,8,5,.9) 0%,rgba(10,8,5,.28) 48%,rgba(10,8,5,.38) 100%)}
   .scene .content{position:relative;z-index:2;padding:0 7vw 10vh;max-width:920px;width:100%}
@@ -234,16 +239,71 @@
     }, { threshold: 0.55 });
     scenes.forEach(function (sc) { sceneIO.observe(sc); });
   }
+  // Progress bar: plain scroll listener, works with or without GSAP
+  // and under prefers-reduced-motion.
+  var progress = document.getElementById('progress');
+  var ticking = false;
+  function updateProgress() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(updateProgress); }
+  }, { passive: true });
+  updateProgress();
+
   // Content is fully readable without GSAP; animation only enhances.
-  if (!window.gsap || !window.ScrollTrigger) return;
+  // Reduced motion: no tilt/zoom at all, page stays static and readable.
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced || !window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
+
+  // Mobile gets a gentler tilt so face/text never clip at 390px.
+  var small = window.matchMedia('(max-width: 640px)').matches;
+  var TILT_X = small ? 4 : 8;    // deg, entry +TILT_X -> 0 -> exit -TILT_X
+  var TILT_Y = small ? 1.5 : 3;  // deg, slight side tilt through the scene
+  var stages = [];
+
   scenes.forEach(function (scene, i) {
     var bg = scene.querySelector('.bg');
+    var shade = scene.querySelector('.shade');
     var content = scene.querySelector('.content');
-    gsap.fromTo(bg, { scale: 1.18, yPercent: -4 }, {
-      scale: 1.02, yPercent: 4, ease: 'none',
+
+    // Wrap layers in a preserve-3d stage (JS-only; fallback DOM untouched).
+    // Scene supplies perspective; image sits back (z<0), text floats
+    // forward (z>0), so scrolling reads as tilting through stacked panels.
+    var stage = document.createElement('div');
+    stage.className = 'stage3d';
+    scene.insertBefore(stage, bg);
+    stage.appendChild(bg);
+    stage.appendChild(shade);
+    stage.appendChild(content);
+    stages.push({ scene: scene, stage: stage, content: content });
+    // Extra horizontal bleed so tilted edges never show gaps.
+    bg.style.left = '-6%';
+    bg.style.right = '-6%';
+
+    // Scroll-scrubbed 3D: entry tilt-in + zoom-out, exit tilt-away.
+    var tl = gsap.timeline({
+      defaults: { ease: 'none' },
       scrollTrigger: { trigger: scene, start: 'top bottom', end: 'bottom top', scrub: true }
     });
+    tl.fromTo(bg,
+        { rotationX: TILT_X, rotationY: -TILT_Y, scale: 1.15, yPercent: -4, z: -80, transformOrigin: '50% 45%' },
+        { rotationX: 0, rotationY: 0, scale: 1.0, yPercent: 0, z: -80, duration: 1 })
+      .to(bg,
+        { rotationX: -TILT_X, rotationY: TILT_Y, scale: 1.06, yPercent: 4, z: -80, duration: 1 }, 1)
+      // Text rides at a different depth/rate than the image (parallax).
+      .fromTo(content,
+        { z: -140, y: 90, rotationX: TILT_X * 0.6, transformOrigin: '50% 100%' },
+        { z: 70, y: 0, rotationX: 0, duration: 1 }, 0)
+      .to(content,
+        { z: -60, y: -70, rotationX: -TILT_X * 0.6, duration: 1 }, 1)
+      // Shade deepens at the tilt extremes, lightest when scene is square-on.
+      .fromTo(shade, { opacity: 0.72 }, { opacity: 1, duration: 1 }, 0)
+      .to(shade, { opacity: 0.78, duration: 1 }, 1);
+
     gsap.fromTo(content.children, { y: 60, opacity: 0 }, {
       y: 0, opacity: 1, duration: 1, stagger: 0.12, ease: 'power3.out',
       scrollTrigger: { trigger: scene, start: 'top 55%' }
@@ -257,10 +317,40 @@
       }
     });
   });
-  gsap.to('#progress', {
-    width: '100%', ease: 'none',
-    scrollTrigger: { start: 0, end: 'max', scrub: 0.3 }
-  });
+
+  // Mouse-move parallax (desktop fine-pointer only): the whole stage
+  // tilts a few degrees toward the cursor while the text drifts the
+  // opposite way, lerped via quickTo smoothing. Scroll owns bg/content
+  // rotationX/z/y; mouse owns stage rotation and content x — no clashes.
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    stages.forEach(function (s) {
+      s.rotY = gsap.quickTo(s.stage, 'rotationY', { duration: 0.7, ease: 'power3.out' });
+      s.rotX = gsap.quickTo(s.stage, 'rotationX', { duration: 0.7, ease: 'power3.out' });
+      s.shiftX = gsap.quickTo(s.content, 'x', { duration: 0.7, ease: 'power3.out' });
+    });
+    var active = null;
+    if ('IntersectionObserver' in window) {
+      var stageIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            active = stages.filter(function (s) { return s.scene === e.target; })[0] || null;
+          }
+        });
+      }, { threshold: 0.55 });
+      stages.forEach(function (s) { stageIO.observe(s.scene); });
+    }
+    window.addEventListener('mousemove', function (ev) {
+      if (!active) return;
+      var nx = ev.clientX / window.innerWidth - 0.5;   // -0.5 .. 0.5
+      var ny = ev.clientY / window.innerHeight - 0.5;
+      active.rotY(nx * 8);        // max ±4deg
+      active.rotX(-ny * 6);       // max ±3deg
+      active.shiftX(nx * -22);    // text counter-drifts ±11px
+    }, { passive: true });
+    document.addEventListener('mouseleave', function () {
+      stages.forEach(function (s) { s.rotY(0); s.rotX(0); s.shiftX(0); });
+    });
+  }
 })();
 </script>
 </body>
